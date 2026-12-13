@@ -1,0 +1,582 @@
+{
+  "head" : {
+    "vars" : [ "t", "name", "rank", "parent" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q12004"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "genus"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Quercus"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q145977"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21881"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "order"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Fagales"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2683213"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q756"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Plantae"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q756"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Plantae"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q879246"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q145977"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "family"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Fagaceae"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q21881"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "domain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "domain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322575"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27133"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "division"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Tracheophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192154"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27133"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "division"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Tracheophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3395822"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11973077"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Viridiplantae"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q756"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q642865"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subphylum"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Euphyllophyta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27133"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25814"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subdivision"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Spermatophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q27133"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25814"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subdivision"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Spermatophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q642865"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25814"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subdivision"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Spermatophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3395822"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25814"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subdivision"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Spermatophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11931934"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133527"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "infrakingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Streptophyta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11973077"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322575"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q879246"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Archaeplastida"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127700062"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192154"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superdivision"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Embryophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q133527"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superdomain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Biota"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322575"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superdomain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Cytota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25314"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Angiosperms"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25814"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165468"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "eudicots"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2710933"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q338878"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "rosids"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23905211"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q869087"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "core eudicots"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q165468"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2683213"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "fabids"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124488452"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2710933"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Mesangiospermae"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25314"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2710933"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "mesangiosperms"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25314"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3395822"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Polysporangiophytes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q192154"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4589415"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Diaphoretickes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q11931934"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Lignophyta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q100242165"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q23905211"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Superrosids"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q869087"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q100242165"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Radiatopses"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q642865"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q124488452"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eurosids"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q338878"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q127700062"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Cam"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q4589415"
+      }
+    } ]
+  }
+}

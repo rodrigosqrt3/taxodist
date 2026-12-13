@@ -532,3 +532,94 @@ version are read by both.
   method warns when the distances are not comparable.
 * The HTTP user agent follows a format shared by the three implementations:
   `taxodist/<version> (R; +https://taxodist.github.io)`.
+
+# taxodist 1.2.0
+
+## New functions
+
+* `taxo_clean_names()` reduces dirty names (authorship, years, `cf.`, `sp.`, rank markers, hybrid signs, underscores, capitalisation) to a name the sources can resolve, with a note of what changed. It works offline, at the level of species, genus or infraspecific.
+* `taxo_resolve()` gets `clean = TRUE`, which searches the names cleaned by `taxo_clean_names()` while keeping the original inputs as labels; the table of changes is the `cleaning` attribute of the result.
+* `taxo_resolve()` gets `fuzzy = TRUE` (and `max_distance`, default 2), which matches misspelled names (`Homo sapiem`) approximately in every source but The Taxonomicon: `"ott"`, `"gbif"`, `"worms"` and `"irmng"` through their own services, the others by having the GBIF Backbone propose the corrected name, which the source then looks up exactly. With an offline NCBI taxdump, `source = "ncbi"` matches approximately by itself, among the names that start with the same letter (the first use builds an index of the names, about 11 s and 260 MB for the full dump; later ones take under a second). A match is accepted only within `max_distance` edits of the name, which keeps out the higher taxa and unrelated names the services also answer with, and every approximate match is listed in the `fuzzy` attribute of the result.
+* `taxo_checklists()` lists the datasets of ChecklistBank (by search text, or the largest ones). With `source = "col"` and `options(taxodist.col_dataset = "<key>")`, any of them is a taxonomic source: for example World Flora Online Plant List (2004), Species Fungorum Plus (2073) and LPSN (2015).
+* `taxodist.col_dataset` (and `TAXODIST_COL_DATASET`) accepts short names: `"wfo"`, `"fungorum"`, `"lpsn"`, `"unite"` (DNA-based fungal species, CC BY) and `"algaebase"` (2021 release, CC BY-NC), `"ioc"` (IOC World Bird List), `"clements"` (eBird/Clements), `"mdd"` (mammals), `"reptiles"`, `"fishbase"`, `"eschmeyer"` (Catalog of Fishes), `"ictv"` (virus species), `"osf"` (Orthoptera Species File) and `"nemys"` (nematodes), `"spiders"` (World Spider Catalog), `"ants"` (AntCat), `"odonata"`, `"collembola"`, `"forams"`, `"ostracoda"`, `"plecoptera"` and `"mollusca"` (MolluscaBase). A new vignette, "Dirty Names, Misspellings and More Checklists", covers `taxo_clean_names()`, `fuzzy` and these checklists.
+* `fuzzy = TRUE` in `"worms"` and `"irmng"` measures the distance against the name that was matched (a synonym), not only against the accepted name, so a misspelled synonym is no longer lost. Among approximate matches only the closest are kept, and a name that exists but lies outside `within` is not retried as a misspelling.
+* `taxo_clean_names()` removes Markdown emphasis (`*Homo sapiens*`), reads a lone `x` or `X` before the genus as a hybrid sign, and gives `NA` ("abbreviated genus") for names such as `H. sapiens`, which cannot be expanded.
+* Live integration tests (`tests/testthat/test-live.R`) ask every source for well-known taxa and check the structure of the answers; they run only with `TAXODIST_LIVE_TESTS=1`.
+
+## New sources
+
+* Offline NCBI Taxonomy: with the option `taxodist.ncbi_taxdump` (or the
+  environment variable `TAXODIST_NCBI_TAXDUMP`) set to an NCBI taxdump (a
+  directory, `taxdump.tar.gz` or `taxdump.zip`), `source = "ncbi"` is answered
+  from it, with no network and no rate limit. Names, lineages (starting at
+  "cellular organisms"), ranks and merged identifiers reproduce the online
+  results recorded in the shared fixtures. The complete dump is read in about
+  ten seconds, once per session (in C, src/dmp.c); a binary search then looks
+  names up in microseconds.
+* `taxo_resolve()` and `taxo_bundle()` accept `source = "gbif"` (GBIF
+  Backbone Taxonomy), `source = "col"` (Catalogue of Life, through the
+  ChecklistBank API), `source = "worms"` (World Register of Marine
+  Species), `source = "itis"` (Integrated Taxonomic Information System),
+  `source = "inat"` (iNaturalist taxonomy), `source = "pbdb"`
+  (Paleobiology Database, with fossil and extinct taxa) and `source = "gtdb"`
+  (Genome Taxonomy Database, the phylogenomic classification of Bacteria and
+  Archaea; names are looked up exactly because the GTDB search is partial),
+  `source = "irmng"` (Interim Register of Marine and Nonmarine Genera, with
+  genera of living and extinct, marine and non-marine organisms),
+  `source = "bold"` (Barcode of Life Data System, from its v4 taxonomy API,
+  which BOLD plans to replace) and `source = "wikidata"` (the taxon items of
+  Wikidata, a very deep classification with many unranked clades, read with
+  the Wikidata Query Service). WoRMS and IRMNG share one implementation.
+  `taxo_sources()` and `compare_sources()` know them.
+  * Synonyms resolve to their accepted taxon, and homonyms follow the rules
+    of the other sources (`within`, nominotypical subgenera).
+  * Identifiers carry the prefixes `gbif:`, `col:`, `worms:`, `itis:`,
+    `inat:` and `pbdb:`. Catalogue of Life identifiers are alphanumeric and
+    must keep their prefix.
+  * ITIS is queried through its Solr service, which matches whole names (the
+    web service matches by prefix and answers megabytes for a genus). Only
+    exact names are considered.
+  * iNaturalist inactive taxa resolve to the taxa that replaced them, and
+    requests are spaced by at least one second, as iNaturalist asks. Its
+    licence for taxonomy data is not stated: see its terms of use.
+  * The Paleobiology Database keeps its unranked clades; its own root
+    `"Life"` is replaced by the synthetic `"Biota"` node.
+  * GBIF and the Catalogue of Life have no root above the kingdoms, so their
+    lineages start at a synthetic `"Biota"` node, as do ITIS, iNaturalist and
+    PBDB; WoRMS is rooted at
+    `"Biota"`.
+  * The GBIF backbone date and the Catalogue of Life release are recorded in
+    the resolution and its bundles. The option `taxodist.col_dataset` pins a
+    release.
+  * Unranked nodes (`"unranked"`) of the new sources have no rank.
+
+## Performance
+
+* Pairwise distances are computed by a compiled kernel (`src/pairwise.c`,
+  plain C, no new dependency) from the same sorted common-prefix index, with
+  identical results. `distance_matrix()` takes about 10 ms for 1000 taxa and
+  0.1 s for 4000, and is faster than `vegan::taxa2dist()` at every size
+  (about 20 times faster for 1000 taxa).
+* `taxo_from_lineages()` is about 30 times faster for thousands of lineages:
+  lineages are validated once over their distinct nodes and the candidate
+  tables are built without per-row data frames. Node identifiers use
+  numeric instead of string keys.
+* `taxo_from_lineages()` no longer pays the fixed cost of `data.frame()`,
+  `I()` and `trimws()`: the result is identical, and small inputs are 25-55%
+  faster. End to end (lineages to distance matrix), taxodist now beats
+  `vegan::taxa2dist()` from about 130 taxa (it was about 300).
+
+## Dependencies
+
+* rvest and stringr are no longer imported: The Taxonomicon pages are parsed
+  with xml2 and base R only, with identical results on the recorded pages.
+  This removes 12 packages (including tibble, stringi and selectr) from the installation of taxodist.
+* httr is replaced by curl for all web requests, with the same retries,
+  exponential backoff and per-source throttling. Together with the change
+  above, taxodist now imports only four non-base packages: cli, curl, jsonlite
+  and xml2.
+
+## Tools
+
+* `tools/record_source_fixtures.R` records only the sources named in the
+  `RECORD_SOURCES` environment variable and keeps the fixtures of the others.

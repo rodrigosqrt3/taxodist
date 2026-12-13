@@ -1,0 +1,84 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 1709728,
+      "name": "Drosophila",
+      "rank": "subgenus",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 47120,
+          "name": "Arthropoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 372739,
+          "name": "Hexapoda",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47158,
+          "name": "Insecta",
+          "rank": "class"
+        },
+        {
+          "id": 184884,
+          "name": "Pterygota",
+          "rank": "subclass"
+        },
+        {
+          "id": 47822,
+          "name": "Diptera",
+          "rank": "order"
+        },
+        {
+          "id": 48091,
+          "name": "Brachycera",
+          "rank": "suborder"
+        },
+        {
+          "id": 372853,
+          "name": "Cyclorrhapha",
+          "rank": "infraorder"
+        },
+        {
+          "id": 48089,
+          "name": "Schizophora",
+          "rank": "zoosection"
+        },
+        {
+          "id": 48088,
+          "name": "Acalyptratae",
+          "rank": "zoosubsection"
+        },
+        {
+          "id": 555548,
+          "name": "Ephydroidea",
+          "rank": "superfamily"
+        },
+        {
+          "id": 67742,
+          "name": "Drosophilidae",
+          "rank": "family"
+        },
+        {
+          "id": 544543,
+          "name": "Drosophilinae",
+          "rank": "subfamily"
+        },
+        {
+          "id": 67740,
+          "name": "Drosophila",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

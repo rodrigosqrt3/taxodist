@@ -1,0 +1,74 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 395978,
+      "name": "Pthirus pubis",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 47120,
+          "name": "Arthropoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 372739,
+          "name": "Hexapoda",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47158,
+          "name": "Insecta",
+          "rank": "class"
+        },
+        {
+          "id": 184884,
+          "name": "Pterygota",
+          "rank": "subclass"
+        },
+        {
+          "id": 83187,
+          "name": "Psocodea",
+          "rank": "order"
+        },
+        {
+          "id": 372873,
+          "name": "Troctomorpha",
+          "rank": "suborder"
+        },
+        {
+          "id": 714496,
+          "name": "Nanopsocetae",
+          "rank": "infraorder"
+        },
+        {
+          "id": 152843,
+          "name": "Phthiraptera",
+          "rank": "parvorder"
+        },
+        {
+          "id": 85502,
+          "name": "Anoplura",
+          "rank": "superfamily"
+        },
+        {
+          "id": 372921,
+          "name": "Pthiridae",
+          "rank": "family"
+        },
+        {
+          "id": 377914,
+          "name": "Pthirus",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

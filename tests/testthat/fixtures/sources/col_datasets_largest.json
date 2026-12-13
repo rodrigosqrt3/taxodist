@@ -1,0 +1,47 @@
+{
+  "offset": 0,
+  "limit": 5,
+  "total": 65723,
+  "result": [
+    {
+      "key": 316628,
+      "title": "Yanayacu Natural History Research Group",
+      "size": 0,
+      "type": "other",
+      "license": "cc by",
+      "doi": "10.48580/dgzj8"
+    },
+    {
+      "key": 316619,
+      "title": "Pelagic Invertebrates",
+      "size": 0,
+      "type": "other",
+      "license": "cc by",
+      "doi": "10.48580/dgzhx"
+    },
+    {
+      "key": 316648,
+      "title": "Anthophila- an online repository of bee diversity",
+      "size": 0,
+      "type": "other",
+      "license": "cc by",
+      "doi": "10.48580/dgzjx"
+    },
+    {
+      "key": 309819,
+      "title": "Unveiling hidden diversity: new records of Chaitophorus (Hemiptera, Aphididae) in Korea from historical specimens",
+      "size": 0,
+      "type": "article",
+      "license": "cc by",
+      "doi": "10.48580/dgqfg"
+    },
+    {
+      "key": 32557,
+      "title": "ICN Appendix II-VII",
+      "size": 0,
+      "type": "other",
+      "license": "cc0",
+      "doi": "10.48580/d3cqp"
+    }
+  ]
+}

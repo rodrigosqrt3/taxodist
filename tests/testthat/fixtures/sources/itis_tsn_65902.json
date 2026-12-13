@@ -1,0 +1,16 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"tsn:65902",
+      "fl":"tsn,hierarchySoFarWRanks",
+      "rows":"100",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"numFoundExact":true,"docs":[
+      {
+        "tsn":"65902",
+        "hierarchySoFarWRanks":["65902:$Kingdom:Animalia$Subkingdom:Bilateria$Infrakingdom:Protostomia$Superphylum:Spiralia$Phylum:Annelida$Class:Polychaeta$Subclass:Errantia$Order:Phyllodocida$Family:Nereididae$Genus:Nereis$"]}]
+  }}
+
+

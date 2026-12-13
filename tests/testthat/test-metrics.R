@@ -470,9 +470,7 @@ test_that("get_lineage_by_id stores NA ranks when the parser returns none", {
   clear_cache()
   on.exit(clear_cache(), add = TRUE)
   f <- get_lineage_by_id
-  mockery::stub(f, "httr::RETRY", function(...) structure(list(), class = "response"))
-  mockery::stub(f, "httr::status_code", function(...) 200L)
-  mockery::stub(f, "httr::content", function(...) "<html></html>")
+  mockery::stub(f, ".http_request", function(...) list(status = 200L, text = "<html></html>"))
   mockery::stub(f, ".lineage_from_page", function(...) c("Biota", "X"))
   expect_identical(f(42), c("Biota", "X"))
   expect_identical(get("ranks_42", envir = taxodist:::.taxodist_cache), c(NA_character_, NA_character_))

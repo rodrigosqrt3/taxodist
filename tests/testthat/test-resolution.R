@@ -96,12 +96,10 @@ test_that("cleaned and uncleaned lineages never overwrite each other in the cach
     "</body></html>"
   )
   calls <- 0L
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) {
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) {
     calls <<- calls + 1L
-    structure(list(), class = "response")
+    list(status = 200L, text = fake_html)
   })
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) fake_html)
 
   raw <- get_lineage_by_id("999", clean = FALSE)
   cleaned <- get_lineage_by_id("999", clean = TRUE)
@@ -121,7 +119,7 @@ test_that("ID lookup reports statuses for every outcome", {
   clear_cache()
   on.exit(clear_cache(), add = TRUE)
 
-  mockery::stub(lookup_id, "httr::RETRY", function(...) stop("offline"))
+  mockery::stub(lookup_id, ".http_request", function(...) NULL)
   expect_warning(result <- lookup_id("Alpha"), "Cannot reach")
   expect_equal(result$status, "retrieval_error")
   expect_null(result$id)
@@ -130,10 +128,8 @@ test_that("ID lookup reports statuses for every outcome", {
 test_that("ID lookup reports a parse failure as a retrieval error", {
   lookup_id <- taxodist:::.lookup_taxonomicon_id
   clear_cache()
-  mockery::stub(lookup_id, "httr::RETRY", function(...) structure(list(), class = "response"))
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) "x")
-  mockery::stub(lookup_id, "rvest::read_html", function(...) stop("bad"))
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = "x"))
+  mockery::stub(lookup_id, "xml2::read_html", function(...) stop("bad"))
   expect_warning(result <- lookup_id("Alpha"), "Could not parse")
   expect_equal(result$status, "retrieval_error")
 })
@@ -147,9 +143,7 @@ test_that("ID lookup separates absent names from failed candidate retrieval", {
       <tr><td>Alpha - animal</td>
       <td><a class="Valid" href="TaxonTree.aspx?id=101&src=0">tree</a></td></tr>
     </table></body></html>'
-  mockery::stub(lookup_id, "httr::RETRY", function(...) structure(list(), class = "response"))
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
 
   mockery::stub(lookup_id, "get_lineage_by_id", function(...) NULL)
   expect_equal(lookup_id("Alpha")$status, "retrieval_error")
@@ -182,9 +176,7 @@ test_that("ID lookup prefers candidates containing the name and escapes braces",
     `2` = c("Biota", "Plantae", "Nereis"),
     `3` = c("Biota", "Fungi", "Other")
   )
-  mockery::stub(lookup_id, "httr::RETRY", function(...) structure(list(), class = "response"))
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   mockery::stub(lookup_id, "get_lineage_by_id", function(id, ...) lineages[[id]])
 
   expect_warning(

@@ -1,0 +1,74 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 143589,
+      "name": "Puma concolor couguar",
+      "rank": "subspecies",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 2,
+          "name": "Chordata",
+          "rank": "phylum"
+        },
+        {
+          "id": 355675,
+          "name": "Vertebrata",
+          "rank": "subphylum"
+        },
+        {
+          "id": 40151,
+          "name": "Mammalia",
+          "rank": "class"
+        },
+        {
+          "id": 848317,
+          "name": "Theria",
+          "rank": "subclass"
+        },
+        {
+          "id": 848320,
+          "name": "Placentalia",
+          "rank": "infraclass"
+        },
+        {
+          "id": 848324,
+          "name": "Laurasiatheria",
+          "rank": "superorder"
+        },
+        {
+          "id": 41573,
+          "name": "Carnivora",
+          "rank": "order"
+        },
+        {
+          "id": 41944,
+          "name": "Felidae",
+          "rank": "family"
+        },
+        {
+          "id": 846179,
+          "name": "Felinae",
+          "rank": "subfamily"
+        },
+        {
+          "id": 42006,
+          "name": "Puma",
+          "rank": "genus"
+        },
+        {
+          "id": 42007,
+          "name": "Puma concolor",
+          "rank": "species"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"nameWOInd:\"Felis concolor\"",
+      "fl":"tsn,nameWInd,usage,acceptedTSN",
+      "rows":"100",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"numFoundExact":true,"docs":[
+      {
+        "tsn":"180587",
+        "nameWInd":"Felis concolor",
+        "usage":"invalid",
+        "acceptedTSN":["552479"]}]
+  }}
+
+

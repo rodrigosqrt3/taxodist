@@ -10,7 +10,10 @@ taxo_resolve(
   verbose = FALSE,
   progress = TRUE,
   within = NULL,
-  source = "taxonomicon"
+  source = "taxonomicon",
+  clean = FALSE,
+  fuzzy = FALSE,
+  max_distance = 2
 )
 }
 \arguments{
@@ -35,11 +38,39 @@ depend on the source (e.g. \code{"Animalia"} in The Taxonomicon, \code{"Metazoa"
 in the Open Tree and NCBI taxonomies).}
 
 \item{source}{The taxonomic source: \code{"taxonomicon"} (default), \code{"ott"}
-(Open Tree Taxonomy), or \code{"ncbi"} (NCBI Taxonomy); see \code{\link[=taxo_sources]{taxo_sources()}}.
-Identifiers of the other sources carry a prefix (\code{"ott:770309"},
-\code{"ncbi:9606"}), which may be omitted in the input when \code{source} is set.
-The resolution records the source and, for the Open Tree Taxonomy, its
-version, so bundles built from it document their provenance.}
+(Open Tree Taxonomy), \code{"ncbi"} (NCBI Taxonomy), \code{"gbif"} (GBIF Backbone
+Taxonomy), \code{"col"} (Catalogue of Life, or another ChecklistBank checklist,
+see \code{\link[=taxo_checklists]{taxo_checklists()}}), \code{"worms"} (World Register of Marine Species),
+\code{"itis"}, \code{"inat"} (iNaturalist), \code{"pbdb"} (Paleobiology Database),
+\code{"gtdb"} (prokaryotes), \code{"irmng"}, \code{"bold"} or \code{"wikidata"}; see
+\code{\link[=taxo_sources]{taxo_sources()}}. Identifiers of the other sources
+carry a prefix (\code{"ott:770309"}, \code{"ncbi:9606"}, \code{"gbif:5219404"},
+\code{"col:4CGXP"}, \code{"worms:137094"}), which may be omitted in the input when
+\code{source} is set, except for the Catalogue of Life. The resolution records
+the source and, where the source has versions (Open Tree, GBIF, Catalogue
+of Life), its version, so bundles built from it document their provenance.}
+
+\item{clean}{Logical. If \code{TRUE}, names are reduced with \code{\link[=taxo_clean_names]{taxo_clean_names()}}
+(authorship, \code{cf.}, \code{sp.}, rank markers, underscores, capitalisation...)
+before they are searched. Identifiers are not touched, and a name that
+cannot be cleaned is searched as written. The result keeps the original
+input, and its \code{cleaning} attribute holds the table of changes.}
+
+\item{fuzzy}{Logical. If \code{TRUE}, names that the source does not know are
+matched approximately, so that misspelled names (\verb{Homo sapiem}) are
+resolved. Available for every source but \code{"taxonomicon"}. \code{"ott"},
+\code{"gbif"}, \code{"worms"} and \code{"irmng"} match approximately themselves; for the
+others the GBIF Backbone proposes the corrected name (so it needs access to
+GBIF), which the source then looks up exactly. The names matched this way
+(with an offline NCBI taxdump, \code{"ncbi"} matches among the names that start
+with the same letter) are listed in the \code{fuzzy} attribute
+of the result (columns \code{input}, \code{matched}, \code{distance}); every other name
+is matched exactly, as without \code{fuzzy}.}
+
+\item{max_distance}{Largest edit distance (insertions, deletions and
+substitutions, ignoring case) between a name and its approximate match
+for the match to be accepted; the services also answer with higher taxa
+or unrelated names, which this keeps out. Default \code{2}.}
 }
 \value{
 A data frame of class \code{taxodist_resolution} with one row per input
@@ -82,6 +113,8 @@ taxo_resolve("Nereis", within = "Animalia")
 # Other sources
 taxo_resolve(c("Homo", "Pan", "Gorilla"), source = "ott")
 taxo_resolve(c("Homo", "Pan", "Gorilla"), source = "ncbi")
+taxo_resolve(c("Homo", "Pan", "Gorilla"), source = "gbif")
+taxo_resolve(c("Delphinus", "Orcinus", "Mola"), source = "worms")
 }
 \dontshow{\}) # examplesIf}
 }

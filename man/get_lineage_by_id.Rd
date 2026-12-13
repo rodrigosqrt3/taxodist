@@ -37,9 +37,11 @@ Cleaned and uncleaned lineages are cached separately, so the value of
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 id <- get_taxonomicon_id("Tyrannosaurus")
 lin <- get_lineage_by_id(id)
 print(lin)
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

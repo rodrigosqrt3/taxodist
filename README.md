@@ -4,7 +4,7 @@
 
 **Taxonomic hierarchy distances derived from lineage classifications.**
 
-`taxodist` retrieves taxonomic lineages and computes distances from the depth of the most recent common ancestor. Lineages come from [The Taxonomicon](http://taxonomicon.taxonomy.nl) by default, a classification with very deep lineages and extensive fossil coverage, or from the [Open Tree of Life](https://tree.opentreeoflife.org/about/taxonomy-version) reference taxonomy or the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy). It supports comparisons among named taxa at any level represented in the source hierarchy, offers alternative distance metrics, measures how much results depend on the classification, and provides community analyses: Clarke and Warwick's taxonomic distinctness, taxonomic dissimilarity between samples, and standardized effect sizes (NRI, NTI).
+`taxodist` retrieves taxonomic lineages and computes distances from the depth of the most recent common ancestor. Lineages come from [The Taxonomicon](http://taxonomicon.taxonomy.nl) (the default), the [Open Tree Taxonomy](https://tree.opentreeoflife.org/about/taxonomy-version), the [NCBI Taxonomy](https://www.ncbi.nlm.nih.gov/taxonomy) (also offline), the [GBIF Backbone](https://www.gbif.org/dataset/d7dddbf4-2cf0-4f39-9b2a-bb099caae36c), the [Catalogue of Life](https://www.catalogueoflife.org) and the other checklists of ChecklistBank, [WoRMS](https://www.marinespecies.org), and several more taxonomic sources (see `taxo_sources()`). It supports comparisons among named taxa at any level represented in the source hierarchy, offers alternative distance metrics, measures how much results depend on the classification, and provides community analyses: Clarke and Warwick's taxonomic distinctness, taxonomic dissimilarity between samples, and standardized effect sizes (NRI, NTI).
 
 The same package is available for [Python](https://github.com/rodrigosqrt3/taxodist-py) and [Julia](https://github.com/rodrigosqrt3/Taxodist.jl); the three implementations give identical results and exchange analyses through a common JSON bundle format.
 
@@ -102,12 +102,35 @@ ott <- taxo_resolve(apes, source = "ott")     # identifiers such as "ott:770309"
 ncbi <- taxo_resolve(apes, source = "ncbi")   # identifiers such as "ncbi:9605"
 distance_matrix(ott)                          # every matrix, tree, and bundle function works
 
+# Offline NCBI Taxonomy for large sets of taxa: no network, no rate limit
+options(taxodist.ncbi_taxdump = "path/to/taxdump")   # directory, taxdump.tar.gz or .zip
+taxo_resolve(apes, source = "ncbi")                  # answered from the dump
+
+# More sources: GBIF, Catalogue of Life, WoRMS, ITIS, iNaturalist, PBDB (fossils), GTDB (prokaryotes), IRMNG (genera), BOLD, Wikidata
+taxo_resolve("Tyrannosaurus", source = "pbdb")   # identifiers such as "pbdb:38613"
+taxo_resolve("Puma concolor", source = "itis")   # identifiers such as "itis:552479"
+taxo_resolve("Escherichia coli", source = "gtdb") # identifiers such as "gtdb:s__Escherichia coli"
+taxo_resolve("Puma concolor", source = "wikidata") # identifiers such as "wikidata:Q35255"
+
+# Misspelled names, matched approximately (every source but The Taxonomicon)
+res <- taxo_resolve("Homo sapiem", source = "gbif", fuzzy = TRUE)
+attr(res, "fuzzy")                                # the names matched this way
+
+# Dirty names: authorship, "sp.", "cf.", underscores...
+taxo_clean_names(c("Panthera leo (Linnaeus, 1758)", "Rana cf. temporaria", "homo_sapiens"))
+taxo_resolve("Quercus robur L.", source = "gbif", clean = TRUE)
+
+# Any checklist of ChecklistBank: birds, mammals, fishes, fungi, algae, viruses, plants...
+taxo_checklists("birds")                          # find checklists and their keys
+options(taxodist.col_dataset = "ioc")             # or "mdd", "fishbase", "unite", "algaebase", "wfo", "lpsn", "ictv"...
+taxo_resolve("Turdus merula", source = "col")
+
 # How much do the distances depend on the classification?
 compare_sources(c("Homo", "Pan", "Mus", "Gallus", "Danio", "Quercus"),
                 sources = c("taxonomicon", "ott", "ncbi"))
 ```
 
-Distances are only comparable within one source: The Taxonomicon resolves many more unranked clades, so its lineages are typically two to three times deeper. Resolutions and bundles record the source and, for the Open Tree Taxonomy, its version. Clade names for `within` follow each source (animals are `"Animalia"` in The Taxonomicon and `"Metazoa"` in the others).
+Distances are only comparable within one source: The Taxonomicon resolves many more unranked clades, so its lineages are typically two to three times deeper. Resolutions and bundles record the source and, where the source has versions (Open Tree, GBIF, Catalogue of Life), its version. Clade names for `within` follow each source (animals are `"Animalia"` in The Taxonomicon, GBIF, the Catalogue of Life, WoRMS, ITIS, iNaturalist and PBDB, and `"Metazoa"` in the Open Tree and NCBI taxonomies).
 
 ## Community analyses
 
@@ -173,6 +196,16 @@ Please cite the source of the lineages in any published work using `taxodist` (`
 - **The Taxonomicon** (default): Brands, S.J. (1989 onwards). *Systema Naturae 2000*. Universal Taxonomic Services, Zwaag, The Netherlands. http://taxonomicon.taxonomy.nl.
 - **Open Tree Taxonomy** (`source = "ott"`): Rees, J.A. & Cranston, K. (2017). Automated assembly of a reference taxonomy for phylogenetic data synthesis. *Biodiversity Data Journal* 5: e12581. doi:10.3897/BDJ.5.e12581.
 - **NCBI Taxonomy** (`source = "ncbi"`): Schoch, C.L. et al. (2020). NCBI Taxonomy: a comprehensive update on curation, resources and tools. *Database* 2020: baaa062. doi:10.1093/database/baaa062.
+- **GBIF Backbone Taxonomy** (`source = "gbif"`): GBIF Secretariat (2023). GBIF Backbone Taxonomy. Checklist dataset. doi:10.15468/39omei.
+- **Catalogue of Life** (`source = "col"`): Banki, O. et al. Catalogue of Life. Catalogue of Life Foundation, Amsterdam, Netherlands. https://www.catalogueoflife.org (cite the release recorded in the resolution).
+- **World Register of Marine Species** (`source = "worms"`): WoRMS Editorial Board. World Register of Marine Species. https://www.marinespecies.org, doi:10.14284/170.
+- **ITIS** (`source = "itis"`): Integrated Taxonomic Information System (ITIS). https://www.itis.gov, doi:10.5066/F7KH0KBK.
+- **iNaturalist** (`source = "inat"`): iNaturalist. Taxonomy. https://www.inaturalist.org/taxa (cite the date of retrieval; see its terms of use, the API is meant for light use).
+- **Paleobiology Database** (`source = "pbdb"`): The Paleobiology Database. https://paleobiodb.org (cite the date of retrieval and the contributors of the data used).
+- **Genome Taxonomy Database** (`source = "gtdb"`): Parks, D.H. et al. (2022). GTDB: an ongoing census of bacterial and archaeal diversity through a phylogenetically consistent, rank normalized and complete genome-based taxonomy. Nucleic Acids Research 50: D785-D794.
+- **Interim Register of Marine and Nonmarine Genera** (`source = "irmng"`): Rees, T. (ed.) IRMNG. https://www.irmng.org, doi:10.14284/350.
+- **Barcode of Life Data System** (`source = "bold"`): Ratnasingham, S. & Hebert, P.D.N. (2007). BOLD: The Barcode of Life Data System. Molecular Ecology Notes 7: 355-364.
+- **Wikidata** (`source = "wikidata"`): Wikidata contributors. https://www.wikidata.org (cite the date of retrieval).
 
 ## Contributing
 

@@ -1,0 +1,54 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 417601,
+      "name": "Trichuris trichiura",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 54960,
+          "name": "Nematoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 510535,
+          "name": "Enoplea",
+          "rank": "class"
+        },
+        {
+          "id": 551613,
+          "name": "Dorylaimia",
+          "rank": "subclass"
+        },
+        {
+          "id": 551615,
+          "name": "Trichinellida",
+          "rank": "order"
+        },
+        {
+          "id": 999631,
+          "name": "Trichinelloidea",
+          "rank": "superfamily"
+        },
+        {
+          "id": 417602,
+          "name": "Trichuridae",
+          "rank": "family"
+        },
+        {
+          "id": 417603,
+          "name": "Trichuris",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

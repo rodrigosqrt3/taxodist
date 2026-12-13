@@ -32,11 +32,13 @@ scaling (PCoA) to project taxa into a low-dimensional space.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 ord <- taxo_ordinate(taxa)
 if (!is.null(ord$points)) {
   plot(ord$points, type = "n")
   text(ord$points, labels = rownames(ord$points))
+}
 }
 \dontshow{\}) # examplesIf}
 }

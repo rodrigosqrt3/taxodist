@@ -78,6 +78,7 @@
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' # Distance between two theropods
 #' taxo_distance("Tyrannosaurus", "Velociraptor")
 #'
@@ -87,6 +88,7 @@
 #' # The same pair under other metrics
 #' taxo_distance("Tyrannosaurus", "Velociraptor", metric = "path")
 #' taxo_distance("Tyrannosaurus", "Velociraptor", metric = "ranked")
+#' }
 taxo_distance <- function(taxon_a, taxon_b, verbose = FALSE,
                           metric = "reciprocal") {
   metric <- .match_metric(metric)
@@ -119,9 +121,11 @@ taxo_distance <- function(taxon_a, taxon_b, verbose = FALSE,
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' mrca("Tyrannosaurus", "Velociraptor")   # "Tyrannoraptora"
 #' mrca("Tyrannosaurus", "Triceratops")    # "Dinosauria"
 #' mrca("Tyrannosaurus", "Homo")           # "Amniota"
+#' }
 mrca <- function(taxon_a, taxon_b, verbose = FALSE) {
   result <- taxo_distance(taxon_a, taxon_b, verbose = verbose)
   if (is.null(result)) return(NULL)
@@ -162,10 +166,12 @@ mrca <- function(taxon_a, taxon_b, verbose = FALSE) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' theropods <- c("Tyrannosaurus", "Velociraptor", "Spinosaurus",
 #'                "Allosaurus", "Carnotaurus")
 #' mat <- distance_matrix(theropods)
 #' print(mat)
+#' }
 distance_matrix <- function(taxa, verbose = FALSE, progress = TRUE,
                             metric = "reciprocal") {
   if (inherits(taxa, "taxodist_bundle")) {
@@ -290,8 +296,9 @@ cross_distances <- function(x, y, verbose = FALSE, progress = TRUE,
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
-#' closest_relative("Tyrannosaurus",
-#'   c("Velociraptor", "Triceratops", "Brachiosaurus", "Allosaurus"))
+#' \donttest{
+#' closest_relative("Tyrannosaurus", c("Velociraptor", "Triceratops"))
+#' }
 closest_relative <- function(taxon, candidates, verbose = FALSE,
                              metric = "reciprocal") {
   metric <- .match_metric(metric)
@@ -348,9 +355,11 @@ closest_relative <- function(taxon, candidates, verbose = FALSE,
 #'   [taxo_distance()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' community <- c("Velociraptor", "Triceratops", "Brachiosaurus",
 #'                "Allosaurus", "Homo", "Quercus")
 #' focal_distances("Tyrannosaurus", community)
+#' }
 focal_distances <- function(focal, community, verbose = FALSE, progress = TRUE,
                             metric = "reciprocal") {
   metric <- .match_metric(metric)
@@ -425,8 +434,10 @@ focal_distances <- function(focal, community, verbose = FALSE, progress = TRUE,
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' lineage_depth("Tyrannosaurus")   # deep — many intermediate clades
 #' lineage_depth("Biota")           # shallow — near root
+#' }
 lineage_depth <- function(taxon, verbose = FALSE) {
   lin <- get_lineage(taxon, verbose = verbose)
   if (is.null(lin)) return(NULL)
@@ -449,7 +460,9 @@ lineage_depth <- function(taxon, verbose = FALSE) {
 #' @seealso [taxo_resolve()] for a complete audit of each name.
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' check_coverage(c("Tyrannosaurus", "Velociraptor", "Fakeosaurus"))
+#' }
 check_coverage <- function(taxa, verbose = FALSE) {
   result <- vapply(taxa, function(t) {
     lookup <- .lookup_taxonomicon_id(t, verbose = verbose)
@@ -486,10 +499,12 @@ check_coverage <- function(taxa, verbose = FALSE) {
 #'   of the classification, [taxo_ordinate()], [distance_matrix()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 #' cl <- taxo_cluster(taxa)
 #' if (!is.null(cl$hclust)) {
 #'   plot(cl)
+#' }
 #' }
 taxo_cluster <- function(taxa, method = "average", ...) {
   d <- if (inherits(taxa, "dist")) taxa else distance_matrix(taxa, ...)
@@ -533,11 +548,13 @@ taxo_cluster <- function(taxa, method = "average", ...) {
 #' @seealso [taxo_cluster()], [distance_matrix()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 #' ord <- taxo_ordinate(taxa)
 #' if (!is.null(ord$points)) {
 #'   plot(ord$points, type = "n")
 #'   text(ord$points, labels = rownames(ord$points))
+#' }
 #' }
 taxo_ordinate <- function(taxa, k = 2, ...) {
   d <- if (inherits(taxa, "dist")) taxa else distance_matrix(taxa, ...)
@@ -668,13 +685,20 @@ taxo_ordinate <- function(taxa, k = 2, ...) {
   if (max_depth == 0L) return(ids)
 
   flat <- unlist(lineages, use.names = FALSE)
+  # Node names become integer codes once; the key of a node is then the
+  # numeric combination of its parent's identifier and its own code, which is
+  # exact (both are below 2^26 for any realistic input) and far cheaper to
+  # match than pasted strings.
+  distinct <- unique(flat)
+  codes <- match(flat, distinct)
+  base <- length(distinct) + 1
   owner <- rep.int(seq_len(n), lens)
   depth <- sequence(lens)
   parent <- integer(n)
   for (d in seq_len(max_depth)) {
     at_depth <- depth == d
     rows <- owner[at_depth]
-    key <- paste(parent[rows], flat[at_depth], sep = "\r")
+    key <- parent[rows] * base + codes[at_depth]
     node <- match(key, unique(key))
     ids[rows, d] <- node
     parent[rows] <- node
@@ -739,25 +763,15 @@ taxo_ordinate <- function(taxa, k = 2, ...) {
 # metric, `lineages` must already be reduced with .metric_lineages().
 #' @keywords internal
 .pairwise_distances <- function(lineages, progress = FALSE, metric = "reciprocal") {
-  n <- length(lineages)
   index <- .mrca_index(.prefix_node_ids(lineages))
   missing <- vapply(lineages, is.null, logical(1))
-
-  values <- numeric(n * (n - 1) / 2)
-  position <- 0L
-  if (progress) {
-    cli::cli_progress_bar("Computing distances", total = n - 1L)
-  }
-  for (column in seq_len(n - 1L)) {
-    rows <- (column + 1L):n
-    block <- .distances_to(index, rows, column, metric)
-    block[missing[rows] | missing[[column]]] <- NA_real_
-    values[position + seq_along(rows)] <- block
-    position <- position + length(rows)
-    if (progress) cli::cli_progress_update()
-  }
-  if (progress) cli::cli_progress_done()
-  values
+  # The compiled kernel (src/pairwise.c) applies .metric_values() to every
+  # pair; it takes milliseconds for thousands of taxa, so `progress` has
+  # nothing to report.
+  .Call(
+    taxodist_pairwise, as.integer(index$adj), as.integer(index$pos),
+    as.integer(index$lens), missing, match(metric, .distance_metrics) - 1L
+  )
 }
 
 # -- Distance metrics --------------------------------------------------------

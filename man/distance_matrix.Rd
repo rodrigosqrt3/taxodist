@@ -41,10 +41,12 @@ identifiers agree. This gives exactly the same values as
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 theropods <- c("Tyrannosaurus", "Velociraptor", "Spinosaurus",
                "Allosaurus", "Carnotaurus")
 mat <- distance_matrix(theropods)
 print(mat)
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

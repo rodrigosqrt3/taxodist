@@ -23,8 +23,10 @@ ignores leading and trailing whitespace.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 is_member("Tyrannosaurus", "Theropoda")    # TRUE
 is_member("Triceratops", "Theropoda")      # FALSE
 is_member("Homo", "Amniota")               # TRUE
+}
 \dontshow{\}) # examplesIf}
 }

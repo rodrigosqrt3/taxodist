@@ -1,0 +1,623 @@
+{
+  "head" : {
+    "vars" : [ "t", "name", "rank", "parent" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1280602"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "family"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Nereididae"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97932881"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q729"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "kingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Animalia"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1205126"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135309"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "genus"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Nereis"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1280602"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q733080"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "order"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Phyllodocida"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6759542"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18952"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "class"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Polychaeta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25522"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q25522"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "phylum"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Annelida"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1211307"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1211307"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superphylum"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Spiralia"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5171"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5173"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Bilateria"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16976127"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5174"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eumetazoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q729"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "domain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "domain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322575"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129021"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "clade"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Opisthokonta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q474156"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129021"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "clade"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Opisthokonta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q964455"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129021"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "clade"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Opisthokonta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22087764"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q97932881"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "suborder"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Nereidiformia"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q733080"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q964455"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subdomain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Unikonta"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q6759542"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subclass"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Errantia"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18952"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Eukaryota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322575"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1205110"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superkingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Holozoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q129021"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5171"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "infrakingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Protostomia"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5173"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5171"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "infrakingdom"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Protostomia"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3059449"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q61610880"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "subgenus"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Nereis"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q135309"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superdomain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Biota"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3322575"
+      },
+      "rank" : {
+        "xml:lang" : "en",
+        "type" : "literal",
+        "value" : "superdomain"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Cytota"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q2382443"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q474156"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Amorphea"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q474156"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Amorphea"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48995893"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1131559"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Filozoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1205110"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1205126"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Choanozoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q1131559"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3059449"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Nephrozoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5173"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16976127"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Parahoxozoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q5174"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16976127"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Parahoxozoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120488301"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q22087764"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Obazoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q474156"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48836620"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Orthokaryotes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48836623"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Neokaryotes"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48836620"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48995893"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Podiata"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q19088"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48995893"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Podiata"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q48836623"
+      }
+    }, {
+      "t" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q120488301"
+      },
+      "name" : {
+        "type" : "literal",
+        "value" : "Myriazoa"
+      },
+      "parent" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q729"
+      }
+    } ]
+  }
+}

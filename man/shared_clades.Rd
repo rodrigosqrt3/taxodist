@@ -23,7 +23,9 @@ lineages, from root down to (and including) their MRCA.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 shared_clades("Tyrannosaurus", "Velociraptor")
 shared_clades("Tyrannosaurus", "Homo")
+}
 \dontshow{\}) # examplesIf}
 }

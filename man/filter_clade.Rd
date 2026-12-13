@@ -22,9 +22,11 @@ whose lineage includes the specified clade.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxa <- c("Tyrannosaurus", "Triceratops", "Velociraptor",
           "Brachiosaurus", "Homo")
 filter_clade(taxa, "Theropoda")
 filter_clade(taxa, "Dinosauria")
+}
 \dontshow{\}) # examplesIf}
 }

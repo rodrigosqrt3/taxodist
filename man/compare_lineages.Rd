@@ -23,7 +23,9 @@ ancestor, making the point of divergence easy to identify.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 compare_lineages("Tyrannosaurus", "Velociraptor")
 compare_lineages("Tyrannosaurus", "Triceratops")
+}
 \dontshow{\}) # examplesIf}
 }

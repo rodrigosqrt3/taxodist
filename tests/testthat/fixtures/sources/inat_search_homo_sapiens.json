@@ -1,0 +1,33 @@
+{
+  "total_results": 3,
+  "results": [
+    {
+      "id": 43584,
+      "name": "Homo sapiens",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1118405,
+      "name": "Homo sapiens idaltu",
+      "rank": "subspecies",
+      "is_active": false,
+      "current_synonymous_taxon_ids": [
+        43584
+      ],
+      "ancestors": []
+    },
+    {
+      "id": 490960,
+      "name": "Homo neanderthalensis",
+      "rank": "species",
+      "is_active": false,
+      "current_synonymous_taxon_ids": [
+        43583
+      ],
+      "ancestors": []
+    }
+  ]
+}

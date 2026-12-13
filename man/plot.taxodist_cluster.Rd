@@ -31,8 +31,10 @@ Plots the hierarchical clustering dendrogram produced by \code{\link[=taxo_clust
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 cl <- taxo_cluster(taxa)
 plot(cl)
+}
 \dontshow{\}) # examplesIf}
 }

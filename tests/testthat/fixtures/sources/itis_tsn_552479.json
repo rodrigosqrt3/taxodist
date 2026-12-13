@@ -1,0 +1,16 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"tsn:552479",
+      "fl":"tsn,hierarchySoFarWRanks",
+      "rows":"100",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"numFoundExact":true,"docs":[
+      {
+        "tsn":"552479",
+        "hierarchySoFarWRanks":["552479:$Kingdom:Animalia$Subkingdom:Bilateria$Infrakingdom:Deuterostomia$Phylum:Chordata$Subphylum:Vertebrata$Infraphylum:Gnathostomata$Superclass:Tetrapoda$Class:Mammalia$Subclass:Theria$Infraclass:Eutheria$Order:Carnivora$Suborder:Feliformia$Family:Felidae$Subfamily:Felinae$Genus:Puma$Species:Puma concolor$"]}]
+  }}
+
+

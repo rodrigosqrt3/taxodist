@@ -38,9 +38,11 @@ the \code{taxodist.max_tries} option in \link{taxodist-package}).
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 get_taxonomicon_id("Tyrannosaurus")   # returns "50841"
 get_taxonomicon_id("Homo")
 get_taxonomicon_id("Quercus")
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

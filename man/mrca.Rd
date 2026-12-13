@@ -23,8 +23,10 @@ recent common ancestor (MRCA) — the deepest node shared by both lineages.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 mrca("Tyrannosaurus", "Velociraptor")   # "Tyrannoraptora"
 mrca("Tyrannosaurus", "Triceratops")    # "Dinosauria"
 mrca("Tyrannosaurus", "Homo")           # "Amniota"
+}
 \dontshow{\}) # examplesIf}
 }

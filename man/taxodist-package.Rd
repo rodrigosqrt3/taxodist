@@ -80,6 +80,14 @@ overload the servers. Set to \code{0} to disable. NCBI requests are always
 spaced by at least 0.4 s (0.12 s with an API key).
 \item \code{taxodist.ncbi_api_key}: NCBI API key; defaults to the \code{NCBI_API_KEY}
 environment variable.
+\item \code{taxodist.col_dataset}: release of the Catalogue of Life (a ChecklistBank
+dataset key such as \code{"317052"}) used by \code{source = "col"}; the environment
+variable \code{TAXODIST_COL_DATASET} takes precedence. Defaults to the latest
+release.
+\item \code{taxodist.ncbi_taxdump}: path to an NCBI taxdump (the directory with
+\code{nodes.dmp} and \code{names.dmp}, or \code{taxdump.tar.gz} / \code{taxdump.zip}).
+When set, \code{source = "ncbi"} is answered offline from it; the environment
+variable \code{TAXODIST_NCBI_TAXDUMP} takes precedence. See \code{\link[=taxo_sources]{taxo_sources()}}.
 \item \code{taxodist.rank_levels}: ranks used by the \code{"ranked"} metric.
 }
 }

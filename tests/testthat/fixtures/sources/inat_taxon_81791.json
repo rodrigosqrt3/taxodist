@@ -1,0 +1,54 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 81791,
+      "name": "Nereis",
+      "rank": "genus",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 47491,
+          "name": "Annelida",
+          "rank": "phylum"
+        },
+        {
+          "id": 47490,
+          "name": "Polychaeta",
+          "rank": "class"
+        },
+        {
+          "id": 551646,
+          "name": "Errantia",
+          "rank": "subclass"
+        },
+        {
+          "id": 67314,
+          "name": "Phyllodocida",
+          "rank": "order"
+        },
+        {
+          "id": 737970,
+          "name": "Nereidiformia",
+          "rank": "suborder"
+        },
+        {
+          "id": 49581,
+          "name": "Nereididae",
+          "rank": "family"
+        },
+        {
+          "id": 373491,
+          "name": "Nereidinae",
+          "rank": "subfamily"
+        }
+      ]
+    }
+  ]
+}

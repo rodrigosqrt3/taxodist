@@ -1,0 +1,7 @@
+{
+"elapsed_time":0.00504,
+"records": [
+{"orig_no":"64303","taxon_no":"64303","record_type":"txn","taxon_rank":"genus","taxon_name":"Anatotitan","difference":"subjective synonym of","accepted_no":"38761","accepted_rank":"genus","accepted_name":"Edmontosaurus","parent_no":"320933","reference_no":"12549","is_extant":"extinct","n_occs":85}
+]
+}
+

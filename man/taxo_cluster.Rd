@@ -30,10 +30,12 @@ Computes pairwise taxonomic distances and performs hierarchical clustering.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 cl <- taxo_cluster(taxa)
 if (!is.null(cl$hclust)) {
   plot(cl)
+}
 }
 \dontshow{\}) # examplesIf}
 }

@@ -1,0 +1,64 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 615602,
+      "name": "Cirrhilabrus humanni",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 2,
+          "name": "Chordata",
+          "rank": "phylum"
+        },
+        {
+          "id": 355675,
+          "name": "Vertebrata",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47178,
+          "name": "Actinopterygii",
+          "rank": "class"
+        },
+        {
+          "id": 1632273,
+          "name": "Acanthomorpha",
+          "rank": "superorder"
+        },
+        {
+          "id": 1555654,
+          "name": "Labriformes",
+          "rank": "order"
+        },
+        {
+          "id": 1303565,
+          "name": "Labroidei",
+          "rank": "suborder"
+        },
+        {
+          "id": 49284,
+          "name": "Labridae",
+          "rank": "family"
+        },
+        {
+          "id": 1624577,
+          "name": "Cirrhilabrinae",
+          "rank": "subfamily"
+        },
+        {
+          "id": 87491,
+          "name": "Cirrhilabrus",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

@@ -27,9 +27,11 @@ computing distances.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxo_search("Bacteria")
 taxo_search("Nereis")
 taxo_search("Tyrannosaurus")
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

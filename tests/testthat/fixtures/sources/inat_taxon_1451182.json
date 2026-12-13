@@ -1,0 +1,89 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 1451182,
+      "name": "Sarcoptes scabiei hominis",
+      "rank": "variety",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 47120,
+          "name": "Arthropoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 245097,
+          "name": "Chelicerata",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47119,
+          "name": "Arachnida",
+          "rank": "class"
+        },
+        {
+          "id": 52788,
+          "name": "Acari",
+          "rank": "subclass"
+        },
+        {
+          "id": 129763,
+          "name": "Acariformes",
+          "rank": "superorder"
+        },
+        {
+          "id": 81508,
+          "name": "Sarcoptiformes",
+          "rank": "order"
+        },
+        {
+          "id": 332183,
+          "name": "Oribatida",
+          "rank": "suborder"
+        },
+        {
+          "id": 1227296,
+          "name": "Desmonomata",
+          "rank": "infraorder"
+        },
+        {
+          "id": 152845,
+          "name": "Astigmata",
+          "rank": "parvorder"
+        },
+        {
+          "id": 1466413,
+          "name": "Psoroptidia",
+          "rank": "zoosubsection"
+        },
+        {
+          "id": 1466263,
+          "name": "Sarcoptoidea",
+          "rank": "superfamily"
+        },
+        {
+          "id": 245204,
+          "name": "Sarcoptidae",
+          "rank": "family"
+        },
+        {
+          "id": 249752,
+          "name": "Sarcoptes",
+          "rank": "genus"
+        },
+        {
+          "id": 262979,
+          "name": "Sarcoptes scabiei",
+          "rank": "species"
+        }
+      ]
+    }
+  ]
+}

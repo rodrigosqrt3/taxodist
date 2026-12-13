@@ -20,7 +20,7 @@ but not run; the community examples use a small offline classification.
 ## Taxonomic sources
 
 A taxonomic distance is a property of the classification it is computed from.
-`taxodist` can retrieve lineages from three classifications:
+`taxodist` can retrieve lineages from several classifications:
 
 ```{r sources}
 taxo_sources()[, c("id", "name", "id_prefix")]
@@ -30,13 +30,29 @@ The Taxonomicon is the default. It is a single curated classification with
 very deep lineages, many unranked clades, and extensive fossil coverage. The
 Open Tree of Life reference taxonomy synthesizes NCBI, GBIF, WoRMS, IRMNG,
 and other taxonomies; the NCBI Taxonomy covers organisms with sequence data.
-Choose the source with the `source` argument of `taxo_resolve()`:
+The GBIF Backbone, the Catalogue of Life and WoRMS (marine species) are
+large consolidated checklists; ITIS is the authoritative classification of
+the United States government and is strong for North American taxa;
+iNaturalist is the taxonomy used by its community of observers; and the
+Paleobiology Database covers fossil and extinct taxa, with unranked clades
+like The Taxonomicon. The Genome Taxonomy Database (GTDB) is the genome-based
+classification of Bacteria and Archaea, which the other sources treat only in
+passing. IRMNG lists the genera of living and extinct organisms, BOLD the taxa
+with DNA barcodes, and Wikidata gives a very deep, community-curated
+classification with many unranked clades. Choose the source with the `source` argument of
+`taxo_resolve()`:
 
 ```{r resolve, eval=FALSE}
 apes <- c("Homo", "Pan", "Gorilla", "Pongo", "Hylobates")
 ott <- taxo_resolve(apes, source = "ott")
 ncbi <- taxo_resolve(apes, source = "ncbi")
 ott$id  # e.g. "ott:770309" for Homo
+
+# Fossils are the strength of The Taxonomicon and the Paleobiology Database
+taxo_resolve(c("Tyrannosaurus", "Triceratops", "Anatotitan"), source = "pbdb")
+
+# Prokaryotes follow the genome-based GTDB (names with the rank prefix are ids)
+taxo_resolve(c("Escherichia", "Bacillus", "Methanobrevibacter"), source = "gtdb")
 ```
 
 Identifiers carry a source prefix, and the resolution records the source and,
@@ -50,7 +66,10 @@ bundle <- taxo_bundle(ott)  # the bundle records the Open Tree version
 ```
 
 Clade names differ between classifications, which matters for `within`:
-animals are `"Animalia"` in The Taxonomicon and `"Metazoa"` in the other two.
+animals are `"Metazoa"` in the Open Tree and NCBI taxonomies and `"Animalia"` in
+all the others. Sources without a root above the kingdoms (GBIF, the Catalogue
+of Life, ITIS, iNaturalist, the Paleobiology Database, GTDB, BOLD and Wikidata) start their lineages
+at a synthetic `"Biota"` node, so lineages of one source are always connected.
 
 ### How much does the classification matter?
 

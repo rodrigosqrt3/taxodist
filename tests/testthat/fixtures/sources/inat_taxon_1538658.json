@@ -1,0 +1,49 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 1538658,
+      "name": "Cytomegalovirus humanbeta-v",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 131236,
+          "name": "Viruses",
+          "rank": "kingdom"
+        },
+        {
+          "id": 1128014,
+          "name": "Peploviricota",
+          "rank": "phylum"
+        },
+        {
+          "id": 1128015,
+          "name": "Herviviricetes",
+          "rank": "class"
+        },
+        {
+          "id": 152502,
+          "name": "Herpesvirales",
+          "rank": "order"
+        },
+        {
+          "id": 1470928,
+          "name": "Orthoherpesviridae",
+          "rank": "family"
+        },
+        {
+          "id": 994526,
+          "name": "Betaherpesvirinae",
+          "rank": "subfamily"
+        },
+        {
+          "id": 994542,
+          "name": "Cytomegalovirus",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

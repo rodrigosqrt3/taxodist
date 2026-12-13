@@ -1,0 +1,33 @@
+{
+  "total_results": 3,
+  "results": [
+    {
+      "id": 143589,
+      "name": "Puma concolor couguar",
+      "rank": "subspecies",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 154697,
+      "name": "Felis concolor coryi",
+      "rank": "subspecies",
+      "is_active": false,
+      "current_synonymous_taxon_ids": [
+        143589
+      ],
+      "ancestors": []
+    },
+    {
+      "id": 198919,
+      "name": "Puma concolor coryi",
+      "rank": "subspecies",
+      "is_active": false,
+      "current_synonymous_taxon_ids": [
+        143589
+      ],
+      "ancestors": []
+    }
+  ]
+}

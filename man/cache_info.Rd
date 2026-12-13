@@ -26,9 +26,11 @@ further computations.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 get_lineage("Tyrannosaurus")
 get_lineage("Velociraptor")
 cache_info()
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

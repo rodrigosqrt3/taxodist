@@ -1,8 +1,3 @@
-#' @importFrom httr RETRY content status_code add_headers
-#' @importFrom rvest read_html html_elements html_element html_text html_attr
-#' @importFrom stringr str_remove str_remove_all str_extract str_trim
-NULL
-
 # Escape every regular-expression metacharacter so that `x` is matched
 # literally. The bracket expression lists `]` first so it is taken literally.
 regexEscape <- function(x) gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", x)
@@ -57,6 +52,66 @@ regexEscape <- function(x) gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", x)
   as.integer(tries)
 }
 
+# One curl handle per host, reset before every request: the handle keeps its
+# open connection, so repeated requests to a source skip the TLS handshake.
+.curl_pool <- new.env(parent = emptyenv())
+
+.curl_host <- function(url) sub("^([a-z]+://[^/]+).*$", "\\1", url)
+
+.curl_handle <- function(url) {
+  host <- .curl_host(url)
+  handle <- .curl_pool[[host]]
+  if (is.null(handle)) {
+    handle <- curl::new_handle()
+    assign(host, handle, envir = .curl_pool)
+  } else {
+    curl::handle_reset(handle)
+  }
+  handle
+}
+# One HTTP request made with curl: list(status, text). Network errors and
+# timeouts are errors. `body`, a JSON string, makes the request a `method`
+# request with a JSON body.
+.curl_once <- function(method, url, body = NULL, timeout = 30) {
+  handle <- .curl_handle(url)
+  curl::handle_setopt(
+    handle, timeout = timeout, followlocation = TRUE, useragent = .taxodist_user_agent()
+  )
+  if (!is.null(body)) {
+    curl::handle_setopt(handle, customrequest = method, postfields = body)
+    curl::handle_setheaders(handle, "Content-Type" = "application/json")
+  }
+  res <- tryCatch(
+    curl::curl_fetch_memory(url, handle = handle),
+    error = function(e) {
+      rm(list = .curl_host(url), envir = .curl_pool)
+      stop(e)
+    }
+  )
+  text <- rawToChar(res$content)
+  Encoding(text) <- "UTF-8"
+  list(status = as.integer(res$status_code), text = text)
+}
+
+# Seconds to wait after the failed attempt number `attempt`: exponential
+# backoff of 1, 2, 4 s, capped at 5 s.
+.retry_pause <- function(attempt) min(5, 2^(attempt - 1))
+
+# A request that is retried, up to `tries` attempts, after a network error or
+# an error status (>= 400) not listed in `terminate_on` (final statuses).
+# Returns list(status, text) of the last attempt, or NULL when the last
+# attempt failed without a response.
+.http_request <- function(method, url, body = NULL, timeout = 30,
+                          tries = .max_tries(), terminate_on = integer(0)) {
+  res <- NULL
+  for (attempt in seq_len(tries)) {
+    res <- tryCatch(.curl_once(method, url, body, timeout), error = function(e) NULL)
+    if (!is.null(res) && (res$status < 400L || res$status %in% terminate_on)) break
+    if (attempt < tries) Sys.sleep(.retry_pause(attempt))
+  }
+  res
+}
+
 #' Check whether The Taxonomicon can be reached
 #'
 #' Sends a single quick request to The Taxonomicon and reports whether it
@@ -76,15 +131,8 @@ taxonomicon_available <- function(timeout = 3) {
       timeout <= 0) {
     cli::cli_abort("{.arg timeout} must be a single positive number of seconds.")
   }
-  res <- tryCatch(
-    httr::GET(
-      "http://taxonomicon.taxonomy.nl/",
-      httr::add_headers("User-Agent" = .taxodist_user_agent()),
-      httr::timeout(timeout)
-    ),
-    error = function(e) NULL
-  )
-  !is.null(res) && identical(as.integer(httr::status_code(res)), 200L)
+  res <- .http_request("GET", "http://taxonomicon.taxonomy.nl/", timeout = timeout, tries = 1L)
+  !is.null(res) && identical(res$status, 200L)
 }
 
 # Collapse internal runs of whitespace and trim the ends, so that
@@ -116,30 +164,29 @@ taxonomicon_available <- function(timeout = 3) {
 # candidate IDs and their descriptions. Astronomical homonyms, rows without a
 # valid TaxonTree link, and links without a numeric ID are skipped.
 .parse_search_rows <- function(page) {
-  rows <- rvest::html_elements(page, "tr")
+  rows <- xml2::xml_find_all(page, ".//tr")
   ids <- character(0)
   names <- character(0)
 
   for (row in rows) {
-    text <- rvest::html_text(row, trim = TRUE)
+    text <- xml2::xml_text(row, trim = TRUE)
     if (grepl(.astronomical_pattern, text, ignore.case = TRUE)) next
 
-    links <- rvest::html_elements(row, "a[href*='TaxonTree']")
+    links <- xml2::xml_find_all(row, .taxon_tree_links)
     if (length(links) == 0) next
 
-    classes <- rvest::html_attr(links, "class")
+    classes <- xml2::xml_attr(links, "class")
     valid_idx <- which(!is.na(classes) & classes == "Valid")
     if (length(valid_idx) == 0) next
 
-    id <- stringr::str_remove(
-      stringr::str_extract(
-        rvest::html_attr(links[[valid_idx[1]]], "href"), "id=([0-9]+)"
-      ), "id="
+    id <- .re_remove(
+      .re_extract(xml2::xml_attr(links[[valid_idx[1]]], "href"), "id=([0-9]+)"),
+      "id="
     )
     if (is.na(id)) next
 
     text_entry <- trimws(gsub("\\s+", " ", text))
-    text_entry <- stringr::str_remove(text_entry, "^N\\|T\\|P\\|R\\|B\\|L\\s*")
+    text_entry <- .re_remove(text_entry, "^N\\|T\\|P\\|R\\|B\\|L\\s*")
 
     ids <- c(ids, id)
     names <- c(names, text_entry)
@@ -212,7 +259,7 @@ taxonomicon_available <- function(timeout = 3) {
 # page has no such hierarchy block, so the caller can fall back to text
 # parsing.
 .parse_hierarchy <- function(page) {
-  container <- rvest::html_element(page, "#ctl00_cphTabContent_divHierarchy")
+  container <- xml2::xml_find_first(page, .xpath_id("ctl00_cphTabContent_divHierarchy"))
   if (inherits(container, "xml_missing") || length(container) == 0L) {
     return(NULL)
   }
@@ -499,9 +546,11 @@ load_cache <- function(file = NULL) {
 #' @seealso [save_cache()], [load_cache()], [clear_cache()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' get_lineage("Tyrannosaurus")
 #' get_lineage("Velociraptor")
 #' cache_info()
+#' }
 cache_info <- function() {
   keys <- ls(envir = .taxodist_cache, all.names = TRUE)
 
@@ -578,9 +627,11 @@ cache_info <- function() {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' get_taxonomicon_id("Tyrannosaurus")   # returns "50841"
 #' get_taxonomicon_id("Homo")
 #' get_taxonomicon_id("Quercus")
+#' }
 get_taxonomicon_id <- function(taxon, verbose = FALSE) {
   .lookup_taxonomicon_id(taxon, verbose = verbose)$id
 }
@@ -602,18 +653,9 @@ get_taxonomicon_id <- function(taxon, verbose = FALSE) {
   if (verbose) cli::cli_alert_info("Searching Taxonomicon for {taxon}...")
 
   .throttle()
-  res <- tryCatch(
-    httr::RETRY(
-      "GET", .search_url(taxon),
-      httr::add_headers("User-Agent" = .taxodist_user_agent()),
-      httr::timeout(30),
-      times = .max_tries(), pause_base = 1, pause_cap = 5,
-      terminate_on = 400:499, quiet = TRUE
-    ),
-    error = function(e) NULL
-  )
+  res <- .http_request("GET", .search_url(taxon), terminate_on = 400:499)
 
-  if (is.null(res) || httr::status_code(res) != 200) {
+  if (is.null(res) || res$status != 200) {
     cli::cli_warn(c(
       "!" = "Cannot reach The Taxonomicon server.",
       "x" = "The website (taxonomy.nl) appears to be offline or unreachable.",
@@ -623,7 +665,7 @@ get_taxonomicon_id <- function(taxon, verbose = FALSE) {
   }
 
   page <- tryCatch(
-    rvest::read_html(httr::content(res, "text", encoding = "UTF-8")),
+    xml2::read_html(res$text),
     error = function(e) NULL
   )
   if (is.null(page)) {
@@ -731,9 +773,11 @@ get_taxonomicon_id <- function(taxon, verbose = FALSE) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' id <- get_taxonomicon_id("Tyrannosaurus")
 #' lin <- get_lineage_by_id(id)
 #' print(lin)
+#' }
 get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
   if (is.null(taxon_id) || length(taxon_id) == 0L) {
     return(NULL)
@@ -763,22 +807,13 @@ get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
     taxon_id, "&src=0"
   )
   .throttle()
-  res <- tryCatch(
-    httr::RETRY(
-      "GET", url,
-      httr::add_headers("User-Agent" = .taxodist_user_agent()),
-      httr::timeout(30),
-      times = .max_tries(), pause_base = 1, pause_cap = 5,
-      terminate_on = 400:499, quiet = TRUE
-    ),
-    error = function(e) NULL
-  )
-  if (is.null(res) || httr::status_code(res) != 200) {
+  res <- .http_request("GET", url, terminate_on = 400:499)
+  if (is.null(res) || res$status != 200) {
     if (verbose) cli::cli_alert_warning("Could not retrieve lineage for ID {taxon_id}")
     return(NULL)
   }
   page <- tryCatch(
-    rvest::read_html(httr::content(res, "text", encoding = "UTF-8")),
+    xml2::read_html(res$text),
     error = function(e) NULL
   )
   if (is.null(page)) {
@@ -856,8 +891,9 @@ get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
 # present and falls back to text parsing otherwise. Repeated names are
 # collapsed to their first occurrence.
 .lineage_from_page <- function(page, taxon_id) {
-  current_name <- rvest::html_text(
-    rvest::html_element(page, "#ctl00_divSubject b"), trim = TRUE
+  current_name <- xml2::xml_text(
+    xml2::xml_find_first(page, paste0(.xpath_id("ctl00_divSubject"), "//b")),
+    trim = TRUE
   )
   if (!is.na(current_name)) {
     current_name <- trimws(gsub("[\u2020\u2021\u1D40?]", "", current_name))
@@ -869,7 +905,9 @@ get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
     ranks <- attr(structured, "ranks", exact = TRUE)
     if (isTRUE(attr(structured, "self_missing")) && !is.na(current_name) &&
         nzchar(current_name) && !identical(nodes[[length(nodes)]], current_name)) {
-      subject_text <- rvest::html_text(rvest::html_element(page, "#ctl00_divSubject"))
+      subject_text <- xml2::xml_text(
+        xml2::xml_find_first(page, .xpath_id("ctl00_divSubject"))
+      )
       nodes <- c(nodes, current_name)
       ranks <- c(ranks, .rank_before_name(subject_text, current_name))
     }
@@ -888,10 +926,10 @@ get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
 # is read as plain text, one node per line, and rank prefixes, markers, and
 # author strings are removed with regular expressions.
 .parse_lineage_text <- function(page, current_name, taxon_id) {
-  content_node <- rvest::html_element(page, "#divPageContent")
+  content_node <- xml2::xml_find_first(page, .xpath_id("divPageContent"))
 
   if (!is.na(current_name) && !inherits(content_node, "xml_missing")) {
-    tree_text <- rvest::html_text(content_node, trim = TRUE)
+    tree_text <- xml2::xml_text(content_node, trim = TRUE)
     raw_lines <- strsplit(tree_text, "\n")[[1]]
     # The page indents the tree with no-break spaces, which trimws() keeps by
     # default; they would hide rank prefixes from the cleaning below.
@@ -899,33 +937,33 @@ get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
     raw_lines <- raw_lines[nzchar(raw_lines)]
     tree_start <- grep("^Natura", raw_lines)[1]
     if (!is.na(tree_start)) raw_lines <- raw_lines[tree_start:length(raw_lines)]
-    raw_lines_search <- stringr::str_remove_all(raw_lines, "[\u2020\u1D40]")
+    raw_lines_search <- .re_remove_all(raw_lines, "[\u2020\u1D40]")
     cutoff <- which(.contains_word(raw_lines_search, current_name))[1]
     texts <- if (!is.na(cutoff)) raw_lines[seq_len(cutoff)] else raw_lines
   } else {
-    links <- rvest::html_elements(page, "a[href*='TaxonTree']")
-    hrefs_all <- rvest::html_attr(links, "href")
+    links <- xml2::xml_find_all(page, .taxon_tree_links)
+    hrefs_all <- xml2::xml_attr(links, "href")
     links <- links[grepl("id=[0-9]", hrefs_all)]
-    hrefs <- rvest::html_attr(links, "href")
+    hrefs <- xml2::xml_attr(links, "href")
     own_idx <- which(grepl(paste0("id=", taxon_id, "($|&)"), hrefs))
     if (length(own_idx) > 0) links <- links[seq_len(max(own_idx))]
-    texts <- rvest::html_text(links, trim = TRUE)
+    texts <- xml2::xml_text(links, trim = TRUE)
   }
   marked <- texts |>
-    stringr::str_remove_all("[\u2020\u2021\u1D40]") |>
-    stringr::str_remove("^\\?\\s*")
-  rank_match <- stringr::str_match(marked, paste0(
+    .re_remove_all("[\u2020\u2021\u1D40]") |>
+    .re_remove("^\\?\\s*")
+  rank_match <- .re_capture(marked, paste0(
     "^(?:\\[(?:crown|plesion|stem)\\]\\s+)?",
     "(Anamorph\\s+\\w+|", .rank_alternatives, ")\\s+"
-  ))[, 2L]
+  ))
   lineage <- marked |>
-    stringr::str_remove(paste0(
+    .re_remove(paste0(
       "^\\[(crown|plesion|stem)\\]\\s+",
       "(?:(?:", .rank_alternatives, ")\\s+)?"
     )) |>
-    stringr::str_remove(paste0("^(?:Anamorph\\s+\\w+|", .rank_alternatives, ")\\s+")) |>
-    stringr::str_remove_all("[\u2020\u2021?]") |>
-    stringr::str_trim() |>
+    .re_remove(paste0("^(?:Anamorph\\s+\\w+|", .rank_alternatives, ")\\s+")) |>
+    .re_remove_all("[\u2020\u2021?]") |>
+    trimws(whitespace = "[\\h\\v]") |>
     .extract_scientific_name()
   bare_ranks <- c(
     "Go to", "Superphylum", "Subfamily", "Suborder", "Epifamily",
@@ -1007,9 +1045,11 @@ get_lineage_by_id <- function(taxon_id, clean = TRUE, verbose = FALSE) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' get_lineage("Tyrannosaurus")
 #' get_lineage("Homo sapiens")
 #' get_lineage("Quercus robur")
+#' }
 get_lineage <- function(taxon, clean = TRUE, verbose = FALSE) {
   if (length(taxon) != 1L) {
     cli::cli_abort("{.arg taxon} must be a single taxon name or ID.")
@@ -1054,7 +1094,9 @@ get_lineage <- function(taxon, clean = TRUE, verbose = FALSE) {
 #' @seealso [get_lineage()], [taxo_distance()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' lineage_ranks("Passer")
+#' }
 lineage_ranks <- function(taxon, clean = TRUE, verbose = FALSE) {
   if (length(taxon) != 1L) {
     cli::cli_abort("{.arg taxon} must be a single taxon name or ID.")
@@ -1102,9 +1144,11 @@ lineage_ranks <- function(taxon, clean = TRUE, verbose = FALSE) {
 #' @seealso [get_lineage()], [taxo_resolve()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxo_search("Bacteria")
 #' taxo_search("Nereis")
 #' taxo_search("Tyrannosaurus")
+#' }
 taxo_search <- function(taxon, verbose = FALSE) {
   .taxo_search_details(taxon, verbose = verbose)$results
 }
@@ -1115,24 +1159,15 @@ taxo_search <- function(taxon, verbose = FALSE) {
   if (verbose) cli::cli_alert_info("Searching Taxonomicon for {.val {taxon}}...")
 
   .throttle()
-  res <- tryCatch(
-    httr::RETRY(
-      "GET", .search_url(taxon),
-      httr::add_headers("User-Agent" = .taxodist_user_agent()),
-      httr::timeout(30),
-      times = .max_tries(), pause_base = 1, pause_cap = 5,
-      terminate_on = 400:499, quiet = TRUE
-    ),
-    error = function(e) NULL
-  )
+  res <- .http_request("GET", .search_url(taxon), terminate_on = 400:499)
 
-  if (is.null(res) || httr::status_code(res) != 200) {
+  if (is.null(res) || res$status != 200) {
     if (verbose) cli::cli_alert_warning("Could not reach Taxonomicon")
     return(list(status = "retrieval_error", results = NULL))
   }
 
   page <- tryCatch(
-    rvest::read_html(httr::content(res, "text", encoding = "UTF-8")),
+    xml2::read_html(res$text),
     error = function(e) NULL
   )
   if (is.null(page)) {
@@ -1174,11 +1209,37 @@ taxo_search <- function(taxon, verbose = FALSE) {
 #'   depend on the source (e.g. `"Animalia"` in The Taxonomicon, `"Metazoa"`
 #'   in the Open Tree and NCBI taxonomies).
 #' @param source The taxonomic source: `"taxonomicon"` (default), `"ott"`
-#'   (Open Tree Taxonomy), or `"ncbi"` (NCBI Taxonomy); see [taxo_sources()].
-#'   Identifiers of the other sources carry a prefix (`"ott:770309"`,
-#'   `"ncbi:9606"`), which may be omitted in the input when `source` is set.
-#'   The resolution records the source and, for the Open Tree Taxonomy, its
-#'   version, so bundles built from it document their provenance.
+#'   (Open Tree Taxonomy), `"ncbi"` (NCBI Taxonomy), `"gbif"` (GBIF Backbone
+#'   Taxonomy), `"col"` (Catalogue of Life, or another ChecklistBank checklist,
+#'   see [taxo_checklists()]), `"worms"` (World Register of Marine Species),
+#'   `"itis"`, `"inat"` (iNaturalist), `"pbdb"` (Paleobiology Database),
+#'   `"gtdb"` (prokaryotes), `"irmng"`, `"bold"` or `"wikidata"`; see
+#'   [taxo_sources()]. Identifiers of the other sources
+#'   carry a prefix (`"ott:770309"`, `"ncbi:9606"`, `"gbif:5219404"`,
+#'   `"col:4CGXP"`, `"worms:137094"`), which may be omitted in the input when
+#'   `source` is set, except for the Catalogue of Life. The resolution records
+#'   the source and, where the source has versions (Open Tree, GBIF, Catalogue
+#'   of Life), its version, so bundles built from it document their provenance.
+#' @param clean Logical. If `TRUE`, names are reduced with [taxo_clean_names()]
+#'   (authorship, `cf.`, `sp.`, rank markers, underscores, capitalisation...)
+#'   before they are searched. Identifiers are not touched, and a name that
+#'   cannot be cleaned is searched as written. The result keeps the original
+#'   input, and its `cleaning` attribute holds the table of changes.
+#'
+#' @param fuzzy Logical. If `TRUE`, names that the source does not know are
+#'   matched approximately, so that misspelled names (`Homo sapiem`) are
+#'   resolved. Available for every source but `"taxonomicon"`. `"ott"`,
+#'   `"gbif"`, `"worms"` and `"irmng"` match approximately themselves; for the
+#'   others the GBIF Backbone proposes the corrected name (so it needs access to
+#'   GBIF), which the source then looks up exactly. The names matched this way
+#'   (with an offline NCBI taxdump, `"ncbi"` matches among the names that start
+#'   with the same letter) are listed in the `fuzzy` attribute
+#'   of the result (columns `input`, `matched`, `distance`); every other name
+#'   is matched exactly, as without `fuzzy`.
+#' @param max_distance Largest edit distance (insertions, deletions and
+#'   substitutions, ignoring case) between a name and its approximate match
+#'   for the match to be accepted; the services also answer with higher taxa
+#'   or unrelated names, which this keeps out. Default `2`.
 #'
 #' @return A data frame of class `taxodist_resolution` with one row per input
 #'   and columns `input`, `resolved_name`, `id`, `status`, `n_candidates`,
@@ -1214,15 +1275,36 @@ taxo_search <- function(taxon, verbose = FALSE) {
 #' # Other sources
 #' taxo_resolve(c("Homo", "Pan", "Gorilla"), source = "ott")
 #' taxo_resolve(c("Homo", "Pan", "Gorilla"), source = "ncbi")
+#' taxo_resolve(c("Homo", "Pan", "Gorilla"), source = "gbif")
+#' taxo_resolve(c("Delphinus", "Orcinus", "Mola"), source = "worms")
 #' }
 taxo_resolve <- function(taxa,
                          ambiguity = c("warn", "first", "error"),
                          verbose = FALSE,
                          progress = TRUE,
                          within = NULL,
-                         source = "taxonomicon") {
+                         source = "taxonomicon",
+                         clean = FALSE,
+                         fuzzy = FALSE,
+                         max_distance = 2) {
   ambiguity <- match.arg(ambiguity)
   source <- .match_source(source)
+  if (!is.logical(clean) || length(clean) != 1L || is.na(clean)) {
+    cli::cli_abort("{.arg clean} must be TRUE or FALSE.")
+  }
+  if (!is.logical(fuzzy) || length(fuzzy) != 1L || is.na(fuzzy)) {
+    cli::cli_abort("{.arg fuzzy} must be TRUE or FALSE.")
+  }
+  if (!is.numeric(max_distance) || length(max_distance) != 1L || is.na(max_distance) ||
+      max_distance < 0) {
+    cli::cli_abort("{.arg max_distance} must be one non-negative number.")
+  }
+  if (fuzzy && !source %in% .fuzzy_sources) {
+    cli::cli_abort(c(
+      "x" = "Fuzzy matching is not available for the source {.val {source}}.",
+      "i" = "Use one of {.or {.val {(.fuzzy_sources)}}}."
+    ))
+  }
 
   if (!is.character(taxa)) {
     cli::cli_abort("{.arg taxa} must be a character vector.")
@@ -1368,7 +1450,20 @@ taxo_resolve <- function(taxa,
     )
   }
 
-  keys <- .normalize_taxon(taxa)
+  query <- taxa
+  cleaning <- NULL
+  if (clean) {
+    cleaning <- taxo_clean_names(taxa)
+    # Identifiers ("9606", "ncbi:9606", "gtdb:g__Escherichia") are not names.
+    # GTDB placeholders ("Escherichia coli_E") are part of the name.
+    kept <- if (identical(source, "gtdb")) grepl("_[A-Z]([[:space:]]|$)", taxa) else rep(FALSE, length(taxa))
+    cleaning$name[kept] <- trimws(taxa[kept])
+    cleaning$changed[kept] <- cleaning$name[kept] != taxa[kept]
+    cleaning$note[kept] <- "GTDB placeholder kept"
+    usable <- !grepl("^([0-9]+|[A-Za-z]+:.+)$", trimws(taxa)) & !is.na(cleaning$name)
+    query[usable] <- cleaning$name[usable]
+  }
+  keys <- .normalize_taxon(query)
   unique_keys <- unique(keys)
   if (identical(source, "taxonomicon")) {
     progress_id <- NULL
@@ -1389,7 +1484,7 @@ taxo_resolve <- function(taxa,
   } else {
     resolved_unique <- .resolve_external(
       unique_keys, source, within_clade, verbose = verbose,
-      progress = progress, failed = failed
+      progress = progress, failed = failed, fuzzy = fuzzy, max_distance = max_distance
     )
   }
   resolved <- resolved_unique[match(keys, unique_keys)]
@@ -1411,6 +1506,16 @@ taxo_resolve <- function(taxa,
   attr(result, "source") <- metadata$name
   attr(result, "source_url") <- metadata$url
   attr(result, "retrieved_at") <- format(Sys.time(), tz = "UTC", usetz = TRUE)
+  if (!is.null(cleaning)) attr(result, "cleaning") <- cleaning
+  if (fuzzy) {
+    matches <- attr(resolved_unique, "fuzzy")
+    row <- match(keys, matches$key)
+    hit <- !is.na(row)
+    attr(result, "fuzzy") <- data.frame(
+      input = result$input[hit], matched = matches$matched[row[hit]],
+      distance = matches$distance[row[hit]], stringsAsFactors = FALSE
+    )
+  }
 
   ambiguous_inputs <- result$input[result$status == "ambiguous"]
   if (length(ambiguous_inputs) > 0L) {
@@ -1485,16 +1590,23 @@ taxo_from_lineages <- function(lineages, ids = NULL, source = "user-supplied",
   }
   labels <- names(lineages)
   if (is.null(labels) || length(labels) != length(lineages) ||
-      anyNA(labels) || any(!nzchar(trimws(labels))) || anyDuplicated(labels)) {
+      anyNA(labels) || .any_blank(labels) || anyDuplicated(labels)) {
     cli::cli_abort(
       "{.arg lineages} must have unique, non-empty names for every entry."
     )
   }
-  valid_lineage <- vapply(lineages, function(lineage) {
-    is.character(lineage) && length(lineage) > 0L && !anyNA(lineage) &&
-      all(nzchar(trimws(lineage)))
-  }, logical(1))
-  if (any(!valid_lineage)) {
+  # Validate in one vectorized pass over the distinct nodes; classifications
+  # repeat the same nodes thousands of times, so this is much cheaper than
+  # trimming every node of every lineage.
+  lineage_sizes <- lengths(lineages)
+  valid_lineage <- all(vapply(lineages, is.character, logical(1))) &&
+    all(lineage_sizes > 0L)
+  if (valid_lineage) {
+    all_nodes <- unlist(lineages, use.names = FALSE)
+    distinct_nodes <- unique(all_nodes)
+    valid_lineage <- !anyNA(distinct_nodes) && !.any_blank(distinct_nodes)
+  }
+  if (!valid_lineage) {
     cli::cli_abort(
       "Every lineage must be a non-empty character vector without missing or empty nodes."
     )
@@ -1517,7 +1629,7 @@ taxo_from_lineages <- function(lineages, ids = NULL, source = "user-supplied",
       ids <- unname(ids[labels])
     }
     if (length(ids) != length(lineages) || anyNA(ids) ||
-        any(!nzchar(trimws(ids))) || anyDuplicated(ids)) {
+        .any_blank(ids) || anyDuplicated(ids)) {
       cli::cli_abort(
         "{.arg ids} must contain one unique, non-empty identifier per lineage."
       )
@@ -1549,26 +1661,31 @@ taxo_from_lineages <- function(lineages, ids = NULL, source = "user-supplied",
     ranks <- lapply(ranks, as.character)
   }
 
-  resolved_names <- vapply(lineages, utils::tail, character(1), n = 1L)
-  result <- data.frame(
-    input = labels,
-    resolved_name = resolved_names,
-    id = unname(ids),
-    status = rep("resolved", length(lineages)),
-    n_candidates = rep(1L, length(lineages)),
-    lineage_depth = lengths(lineages),
-    stringsAsFactors = FALSE
+  resolved_names <- all_nodes[cumsum(lineage_sizes)]
+  # The data frame is assembled directly (what data.frame(), `$<-` and I()
+  # produce, without their per-call overhead, which dominates small inputs).
+  as_is <- function(x) structure(x, class = "AsIs")
+  n <- length(lineages)
+  result <- structure(
+    list(
+      input = labels,
+      resolved_name = resolved_names,
+      id = unname(ids),
+      status = rep("resolved", n),
+      n_candidates = rep(1L, n),
+      lineage_depth = unname(lineage_sizes),
+      lineage = as_is(unname(lineages)),
+      candidates = as_is(lapply(seq_len(n), function(i) {
+        structure(
+          list(id = ids[[i]], name = resolved_names[[i]]),
+          class = "data.frame", row.names = c(NA_integer_, -1L)
+        )
+      })),
+      ranks = as_is(unname(ranks))
+    ),
+    class = c("taxodist_resolution", "data.frame"),
+    row.names = labels
   )
-  result$lineage <- I(unname(lineages))
-  result$candidates <- I(lapply(seq_along(lineages), function(i) {
-    data.frame(
-      id = ids[[i]],
-      name = resolved_names[[i]],
-      stringsAsFactors = FALSE
-    )
-  }))
-  result$ranks <- I(unname(ranks))
-  class(result) <- c("taxodist_resolution", "data.frame")
   attr(result, "source") <- source
   attr(result, "source_url") <- NA_character_
   attr(result, "retrieved_at") <- format(Sys.time(), tz = "UTC", usetz = TRUE)

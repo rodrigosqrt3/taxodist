@@ -1,0 +1,64 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 108112,
+      "name": "Oxynotus centrina",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 2,
+          "name": "Chordata",
+          "rank": "phylum"
+        },
+        {
+          "id": 355675,
+          "name": "Vertebrata",
+          "rank": "subphylum"
+        },
+        {
+          "id": 196614,
+          "name": "Chondrichthyes",
+          "rank": "class"
+        },
+        {
+          "id": 47273,
+          "name": "Elasmobranchii",
+          "rank": "subclass"
+        },
+        {
+          "id": 551307,
+          "name": "Selachii",
+          "rank": "infraclass"
+        },
+        {
+          "id": 551309,
+          "name": "Squalomorphi",
+          "rank": "superorder"
+        },
+        {
+          "id": 52309,
+          "name": "Squaliformes",
+          "rank": "order"
+        },
+        {
+          "id": 85953,
+          "name": "Oxynotidae",
+          "rank": "family"
+        },
+        {
+          "id": 90583,
+          "name": "Oxynotus",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

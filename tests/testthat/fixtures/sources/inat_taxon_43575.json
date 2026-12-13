@@ -1,0 +1,74 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 43575,
+      "name": "Hominidae",
+      "rank": "family",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 2,
+          "name": "Chordata",
+          "rank": "phylum"
+        },
+        {
+          "id": 355675,
+          "name": "Vertebrata",
+          "rank": "subphylum"
+        },
+        {
+          "id": 40151,
+          "name": "Mammalia",
+          "rank": "class"
+        },
+        {
+          "id": 848317,
+          "name": "Theria",
+          "rank": "subclass"
+        },
+        {
+          "id": 848320,
+          "name": "Placentalia",
+          "rank": "infraclass"
+        },
+        {
+          "id": 848323,
+          "name": "Euarchontoglires",
+          "rank": "superorder"
+        },
+        {
+          "id": 43367,
+          "name": "Primates",
+          "rank": "order"
+        },
+        {
+          "id": 786045,
+          "name": "Haplorhini",
+          "rank": "suborder"
+        },
+        {
+          "id": 936377,
+          "name": "Simiiformes",
+          "rank": "infraorder"
+        },
+        {
+          "id": 936369,
+          "name": "Catarrhini",
+          "rank": "parvorder"
+        },
+        {
+          "id": 1036675,
+          "name": "Hominoidea",
+          "rank": "superfamily"
+        }
+      ]
+    }
+  ]
+}

@@ -57,9 +57,7 @@ test_that("get_lineage_by_id uses the structured parser and caches both variants
   clear_cache()
   on.exit(clear_cache(), add = TRUE)
   html <- paste(readLines(fixture("tree_59107.html"), encoding = "UTF-8"), collapse = "\n")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) structure(list(), class = "response"))
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) html)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = html))
   cleaned <- get_lineage_by_id("59107")
   raw <- get_lineage_by_id("59107", clean = FALSE)
   expect_identical(cleaned[[1]], "Biota")
@@ -236,4 +234,19 @@ test_that("text fallback strips no-break-space indentation (shared fixture)", {
     expect_false(any(grepl("^(Clade|Domain|Kingdom|Phylum|Class|Order|Family)( |$)", parsed)),
                  info = id)
   }
+})
+
+test_that("regular-expression helpers behave like their stringr counterparts", {
+  nbsp <- "\u00a0"
+  expect_identical(taxodist:::.re_remove(c("id=5", NA), "id="), c("5", NA))
+  expect_identical(taxodist:::.re_remove_all("a\u2020b\u2020", "[\u2020]"), "ab")
+  expect_identical(taxodist:::.re_extract(c("x id=42&y", "none", NA), "id=([0-9]+)"),
+                   c("id=42", NA, NA))
+  expect_identical(taxodist:::.re_capture(c("Genus Homo", "Homo", NA), "^(Genus)\\s+"),
+                   c("Genus", NA, NA))
+  # \\s and \\w are Unicode-aware, as in ICU: no-break spaces and accents.
+  expect_identical(taxodist:::.re_remove(paste0("Genus", nbsp, "Homo"), "^Genus\\s+"), "Homo")
+  expect_identical(taxodist:::.re_capture("Anamorph \u00c9tude x", "^(Anamorph\\s+\\w+)\\s+"),
+                   "Anamorph \u00c9tude")
+  expect_identical(taxodist:::.xpath_id("a"), ".//*[@id='a']")
 })

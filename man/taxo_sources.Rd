@@ -31,13 +31,93 @@ covering organisms with sequence data, retrieved from the NCBI
 E-utilities. NCBI allows three requests per second, or ten with an
 API key set in the \code{NCBI_API_KEY} environment variable or the
 \code{taxodist.ncbi_api_key} option; requests are spaced by at least 0.4 s
-(0.12 s with a key), and refused requests (HTTP 429) are retried.}
+(0.12 s with a key), and refused requests (HTTP 429) are retried.
+For large sets of taxa, or without network, point the
+\code{taxodist.ncbi_taxdump} option (or the \code{TAXODIST_NCBI_TAXDUMP}
+environment variable) to an NCBI taxdump: the directory with
+\code{nodes.dmp}, \code{names.dmp} and \code{merged.dmp}, or the archive
+\code{taxdump.tar.gz} or \code{taxdump.zip} from
+\url{https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/}. \code{source = "ncbi"} is then
+answered offline, with the same names, lineages and ranks as the online
+service, no rate limit, and the date of the dump in the source name.
+The dump is read once per session, which takes about ten seconds for
+the complete taxdump.}
+\item{\code{"gbif"}}{The GBIF Backbone Taxonomy (GBIF Secretariat 2023), the
+taxonomy behind GBIF occurrence data, retrieved from the GBIF API.
+Names are matched exactly (case-insensitively); synonyms resolve to
+their accepted taxon. GBIF has no root above the kingdoms, so lineages
+start at a synthetic \code{"Biota"} node.}
+\item{\code{"col"}}{The Catalogue of Life (Banki et al.), the consolidated
+global species checklist, retrieved from the ChecklistBank API. The
+release is recorded in the resolution; set the \code{taxodist.col_dataset}
+option to a release key (for example \code{"317052"}) to pin a release
+instead of the latest one. Identifiers are alphanumeric and must keep
+their \code{"col:"} prefix. Like GBIF, lineages start at a synthetic
+\code{"Biota"} node.}
+\item{\code{"worms"}}{The World Register of Marine Species (WoRMS Editorial
+Board), retrieved from the WoRMS REST API. It covers marine and many
+non-marine taxa, with an authoritative classification rooted at
+\code{"Biota"}. Synonyms resolve to their accepted taxon.}
+\item{\code{"itis"}}{The Integrated Taxonomic Information System, the
+authoritative classification of the United States government, strong
+for North American taxa, retrieved from the ITIS Solr service. Only
+exact matches of the scientific name are considered; synonyms resolve
+to their accepted taxon. Lineages start at a synthetic \code{"Biota"} node
+above the kingdoms.}
+\item{\code{"inat"}}{The iNaturalist taxonomy, the classification used by
+the iNaturalist community, retrieved from the iNaturalist API. The API
+is meant for light use: requests are spaced by at least one second, as
+iNaturalist asks. Inactive taxa resolve to their replacements. Lineages start
+at a synthetic \code{"Biota"} node.}
+\item{\code{"pbdb"}}{The Paleobiology Database, with extensive coverage of
+fossil and extinct taxa, retrieved from the PBDB data service. Its
+classification includes unranked clades; synonyms resolve to their
+accepted taxon. Lineages start at a synthetic \code{"Biota"} node (PBDB's
+own root, \code{"Life"}, is replaced by it).}
+\item{\code{"gtdb"}}{The Genome Taxonomy Database (Parks et al. 2022), the
+phylogenomic classification of Bacteria and Archaea, retrieved from the
+GTDB API. Names are matched exactly, with the first letter in upper
+case; GTDB's own suffixes are part of the name (\verb{Escherichia coli_E}).
+Its search is by substring and incomplete, so each name is looked up as
+a genus, family, order, class, phylum or domain (names with a space, as
+a species). Identifiers are the GTDB names with their rank prefix
+(\code{gtdb:g__Escherichia}) and must keep the \verb{gtdb:} prefix. Eukaryotes are
+not in GTDB. Lineages start at a synthetic \code{"Biota"} node.}
+\item{\code{"irmng"}}{The Interim Register of Marine and Nonmarine Genera
+(Rees), a catalogue of genera, with many species, of all organisms,
+living and extinct, marine and not, retrieved from the IRMNG REST API
+(the same platform as WoRMS). It is the broadest source for genera of
+fossil and non-marine groups. Synonyms resolve to their accepted taxon.
+Lineages start at IRMNG's own root, \code{"Biota"}.}
+\item{\code{"bold"}}{The taxonomy of the Barcode of Life Data System (Ratnasingham
+and Hebert 2007), the taxa with DNA barcodes, retrieved from the BOLD
+taxonomy API (version 4). BOLD classifies from the phylum down; the
+division of the taxon (\code{"Animalia"}, \code{"Plantae"}, \code{"Fungi"}...) is added
+above it, without a rank, below a synthetic \code{"Biota"} node. The service
+is being replaced by a new BOLD portal, and may be withdrawn.}
+\item{\code{"wikidata"}}{Wikidata, the free knowledge base, whose taxon items
+(scientific name, parent taxon and rank) form a very deep classification
+with many unranked clades, retrieved from the Wikidata Query Service
+(requests are spaced by at least one second). Names are matched exactly
+(the genus is capitalised); items without a parent taxon, mostly
+synonyms, are not candidates, and where a taxon has several parents the
+one with the lowest item number is followed. Identifiers are item numbers
+(\code{wikidata:Q35255}) and must keep their prefix. Lineages start at a
+synthetic \code{"Biota"} node.}
 }
 Lineages are ordered from the root of each source (\code{"Biota"}, \code{"life"},
-and \code{"cellular organisms"} respectively) to the taxon. Clade names differ
-between sources: for example, animals are \code{"Animalia"} in The Taxonomicon
-but \code{"Metazoa"} in the other two, which matters for the \code{within} argument
-of \code{\link[=taxo_resolve]{taxo_resolve()}}.
+and \code{"cellular organisms"} for The Taxonomicon, the Open Tree Taxonomy,
+and NCBI, and \code{"Biota"} for the others) to the taxon. Clade names differ
+between sources: for example, animals are \code{"Animalia"} in The Taxonomicon,
+GBIF, the Catalogue of Life, and WoRMS, but \code{"Metazoa"} in the Open Tree
+and NCBI taxonomies, which matters for the \code{within} argument of
+\code{\link[=taxo_resolve]{taxo_resolve()}}. Only scientific names are matched, except in NCBI,
+which also matches common names.
+
+Identifiers of the sources other than The Taxonomicon carry a prefix
+(\code{"gbif:5219404"}, \code{"col:4CGXP"}, \code{"worms:137094"}, \code{"itis:180092"},
+\code{"inat:43584"}, \code{"pbdb:38613"}, \code{"gtdb:g__Escherichia"}). The prefix is
+optional for the numeric identifiers when \code{source} is set.
 }
 \examples{
 taxo_sources()
@@ -53,6 +133,33 @@ taxonomy for phylogenetic data synthesis. \emph{Biodiversity Data Journal},
 Schoch, C. L. et al. (2020). NCBI Taxonomy: a comprehensive update on
 curation, resources and tools. \emph{Database}, 2020, baaa062.
 \doi{10.1093/database/baaa062}
+
+GBIF Secretariat (2023). GBIF Backbone Taxonomy. Checklist dataset.
+\doi{10.15468/39omei}
+
+Banki, O. et al. Catalogue of Life. Catalogue of Life Foundation,
+Amsterdam, Netherlands. \url{https://www.catalogueoflife.org}
+
+WoRMS Editorial Board. World Register of Marine Species.
+\url{https://www.marinespecies.org}, \doi{10.14284/170}
+
+Integrated Taxonomic Information System (ITIS). \url{https://www.itis.gov},
+\doi{10.5066/F7KH0KBK}
+
+iNaturalist. Taxonomy. \url{https://www.inaturalist.org/taxa}
+
+The Paleobiology Database. \url{https://paleobiodb.org}
+
+Ratnasingham, S. and Hebert, P. D. N. (2007). BOLD: The Barcode of Life Data
+System. \emph{Molecular Ecology Notes}, 7, 355--364.
+
+Rees, T. (ed.) Interim Register of Marine and Nonmarine Genera (IRMNG).
+\url{https://www.irmng.org}, \doi{10.14284/350}
+
+Parks, D. H. et al. (2022). GTDB: an ongoing census of bacterial and archaeal
+diversity through a phylogenetically consistent, rank normalized and complete
+genome-based taxonomy. \emph{Nucleic Acids Research}, 50, D785--D794.
+\doi{10.1093/nar/gkab776}
 }
 \seealso{
 \code{\link[=taxo_resolve]{taxo_resolve()}}, \code{\link[=compare_sources]{compare_sources()}}

@@ -1,0 +1,49 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 1588033,
+      "name": "Lentivirus humimdef-i",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 131236,
+          "name": "Viruses",
+          "rank": "kingdom"
+        },
+        {
+          "id": 1127201,
+          "name": "Artverviricota",
+          "rank": "phylum"
+        },
+        {
+          "id": 1127202,
+          "name": "Revtraviricetes",
+          "rank": "class"
+        },
+        {
+          "id": 1127204,
+          "name": "Ortervirales",
+          "rank": "order"
+        },
+        {
+          "id": 1127210,
+          "name": "Retroviridae",
+          "rank": "family"
+        },
+        {
+          "id": 1127211,
+          "name": "Orthoretrovirinae",
+          "rank": "subfamily"
+        },
+        {
+          "id": 1127213,
+          "name": "Lentivirus",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

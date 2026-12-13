@@ -1,0 +1,59 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 553829,
+      "name": "Oxygonum alatum",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 47126,
+          "name": "Plantae",
+          "rank": "kingdom"
+        },
+        {
+          "id": 211194,
+          "name": "Tracheophyta",
+          "rank": "phylum"
+        },
+        {
+          "id": 47125,
+          "name": "Angiospermae",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47124,
+          "name": "Magnoliopsida",
+          "rank": "class"
+        },
+        {
+          "id": 47366,
+          "name": "Caryophyllales",
+          "rank": "order"
+        },
+        {
+          "id": 48382,
+          "name": "Polygonaceae",
+          "rank": "family"
+        },
+        {
+          "id": 922206,
+          "name": "Polygonoideae",
+          "rank": "subfamily"
+        },
+        {
+          "id": 922224,
+          "name": "Oxygoneae",
+          "rank": "tribe"
+        },
+        {
+          "id": 553830,
+          "name": "Oxygonum",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

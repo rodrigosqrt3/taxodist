@@ -28,7 +28,8 @@ with the smallest taxonomic hierarchy distance to the query.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
-closest_relative("Tyrannosaurus",
-  c("Velociraptor", "Triceratops", "Brachiosaurus", "Allosaurus"))
+\donttest{
+closest_relative("Tyrannosaurus", c("Velociraptor", "Triceratops"))
+}
 \dontshow{\}) # examplesIf}
 }

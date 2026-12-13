@@ -1,0 +1,7 @@
+{
+"elapsed_time":0.00745,
+"records": [
+{"orig_no":"40901","taxon_no":"40901","record_type":"txn","taxon_rank":"genus","taxon_name":"Homo","accepted_no":"40901","accepted_rank":"genus","accepted_name":"Homo","parent_no":"91486","reference_no":"12782","is_extant":"extant","n_occs":238}
+]
+}
+

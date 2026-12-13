@@ -1,0 +1,219 @@
+{
+  "offset": 0,
+  "limit": 20,
+  "total": 64,
+  "result": [
+    {
+      "key": 2073,
+      "title": "Species Fungorum Plus",
+      "alias": "Species Fungorum Plus",
+      "version": "Apr 2024",
+      "issued": "2024-04-28",
+      "size": 491584,
+      "type": "taxonomic",
+      "license": "cc by",
+      "doi": "10.48580/d4hj"
+    },
+    {
+      "key": 1028,
+      "title": "Index Fungorum API crawl",
+      "alias": "Species Fungorum",
+      "version": "2026-09-24",
+      "issued": "2026-09-24",
+      "size": 541761,
+      "type": "taxonomic",
+      "doi": "10.48580/d38h"
+    },
+    {
+      "key": 129659,
+      "title": "Index Fungorum with Literature",
+      "alias": "IF-Lit",
+      "version": "2024-09-19",
+      "issued": "2024-09-19",
+      "size": 100904,
+      "type": "nomenclatural",
+      "license": "cc0",
+      "doi": "10.48580/d7c72"
+    },
+    {
+      "key": 158407,
+      "title": "Cortinariaceae fetched from the Index Fungorum API",
+      "version": "2022-08-12",
+      "issued": "2022-08-12",
+      "size": 6674,
+      "type": "other",
+      "license": "cc by",
+      "doi": "10.48580/d8jdc"
+    },
+    {
+      "key": 315155,
+      "title": "Corrigendum: Mi L-X, Hu D-M, Hyde KD, Eungwanichayapant PD, Mapook A, Tennakoon DS, Zhang J-Y, Song H-Y (2026) Funiliomycetaceae fam. nov. (Amphisphaeriales, Ascomycota) accommodating Funiliomyces, including F. jiangxiensis sp. nov. from Tetradium ruticarpum and ten new combinations. IMA Fungus 17: e 179140. https: // doi. org / 10.3897 / imafungus. 17.179140",
+      "alias": "LiXue2026",
+      "version": "1778528975860",
+      "issued": "2026-05-11",
+      "size": 13,
+      "type": "article",
+      "license": "cc0",
+      "doi": "10.48580/dgxrg"
+    },
+    {
+      "key": 20605,
+      "title": "Lista de especies representadas en las áreas protegidas de la Orinoquia Colombiana.",
+      "version": "2022-02-17",
+      "issued": "2022-02-17",
+      "size": 3768,
+      "type": "other",
+      "license": "cc by nc",
+      "doi": "10.48580/dvjk"
+    },
+    {
+      "key": 2354,
+      "title": "Catalogue of Life Checklist",
+      "alias": "COL19",
+      "version": "Annual Checklist 2019",
+      "issued": "2019-06-11",
+      "size": 3865182,
+      "type": "taxonomic",
+      "license": "other",
+      "doi": "10.48580/d4t7"
+    },
+    {
+      "key": 2355,
+      "title": "Catalogue of Life Checklist",
+      "alias": "COL18",
+      "version": "Annual Checklist 2018",
+      "issued": "2018-04-30",
+      "size": 3793900,
+      "type": "taxonomic",
+      "license": "other",
+      "doi": "10.48580/d4t8"
+    },
+    {
+      "key": 2356,
+      "title": "Catalogue of Life Checklist",
+      "alias": "COL17",
+      "version": "Annual Checklist 2017",
+      "issued": "2017-02-27",
+      "size": 3570865,
+      "type": "taxonomic",
+      "license": "other",
+      "doi": "10.48580/d4t9"
+    },
+    {
+      "key": 2357,
+      "title": "Catalogue of Life Checklist",
+      "alias": "COL16",
+      "version": "Annual Checklist 2016",
+      "issued": "2016-03-23",
+      "size": 3390121,
+      "type": "taxonomic",
+      "license": "other",
+      "doi": "10.48580/d4tb"
+    },
+    {
+      "key": 2358,
+      "title": "Catalogue of Life Checklist",
+      "alias": "COL15",
+      "version": "Annual Checklist 2015",
+      "issued": "2015-03-18",
+      "size": 3236028,
+      "type": "taxonomic",
+      "license": "other",
+      "doi": "10.48580/d4tc"
+    },
+    {
+      "key": 2359,
+      "title": "Catalogue of Life Checklist",
+      "alias": "COL14",
+      "version": "Annual Checklist 2014",
+      "issued": "2014-03-17",
+      "size": 3156181,
+      "type": "taxonomic",
+      "license": "other",
+      "doi": "10.48580/d4td"
+    },
+    {
+      "key": 315304,
+      "title": "Species 2000 & ITIS Catalogue of Life: 2011 Annual Checklist.",
+      "alias": "COL11",
+      "version": "Annual Checklist 2011",
+      "issued": "2011-01-11",
+      "size": 2498838,
+      "type": "taxonomic",
+      "license": "cc by",
+      "doi": "10.48580/dgxxl"
+    },
+    {
+      "key": 315310,
+      "title": "Species 2000 & ITIS Catalogue of Life: 2010 Annual Checklist.",
+      "alias": "COL10",
+      "version": "Annual Checklist 2010",
+      "issued": "2010-01-05",
+      "size": 2371060,
+      "type": "taxonomic",
+      "doi": "10.48580/dgxxs"
+    },
+    {
+      "key": 315309,
+      "title": "Species 2000 & ITIS Catalogue of Life: 2009 Annual Checklist.",
+      "alias": "COL09",
+      "version": "Annual Checklist 2009",
+      "issued": "2009-02-06",
+      "size": 2120122,
+      "type": "taxonomic",
+      "doi": "10.48580/dgxxr"
+    },
+    {
+      "key": 315308,
+      "title": "Species 2000 & ITIS Catalogue of Life: 2008 Annual Checklist.",
+      "alias": "COL08",
+      "version": "Annual Checklist 2008",
+      "issued": "2008-01-07",
+      "size": 2026804,
+      "type": "taxonomic",
+      "doi": "10.48580/dgxxq"
+    },
+    {
+      "key": 315307,
+      "title": "Species 2000 & ITIS Catalogue of Life: 2007 Annual Checklist.",
+      "alias": "COL07",
+      "version": "Annual Checklist 2007",
+      "issued": "2006-12-12",
+      "size": 1737797,
+      "type": "taxonomic",
+      "doi": "10.48580/dgxxp"
+    },
+    {
+      "key": 315306,
+      "title": "Species 2000 & ITIS Catalogue of Life: 2006 Annual Checklist.",
+      "alias": "COL06",
+      "version": "Annual Checklist 2006",
+      "issued": "2006-01-11",
+      "size": 1546560,
+      "type": "taxonomic",
+      "doi": "10.48580/dgxxn"
+    },
+    {
+      "key": 53147,
+      "title": "GBIF Backbone Taxonomy",
+      "alias": "GBIF",
+      "version": "2023-08-28",
+      "issued": "2023-08-28",
+      "size": 7746724,
+      "type": "taxonomic",
+      "license": "cc by",
+      "doi": "10.48580/d477p"
+    },
+    {
+      "key": 299029,
+      "title": "Catalogue of Life",
+      "alias": "COL24",
+      "version": "Annual Checklist 2024",
+      "issued": "2024-06-27",
+      "size": 5189179,
+      "type": "taxonomic",
+      "license": "cc by",
+      "doi": "10.48580/dg9ld"
+    }
+  ]
+}

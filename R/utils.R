@@ -63,8 +63,10 @@ print.taxodist_resolution <- function(x, ...) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' compare_lineages("Tyrannosaurus", "Velociraptor")
 #' compare_lineages("Tyrannosaurus", "Triceratops")
+#' }
 compare_lineages <- function(taxon_a, taxon_b, verbose = FALSE) {
   lin_a <- get_lineage(taxon_a, verbose = verbose)
   lin_b <- get_lineage(taxon_b, verbose = verbose)
@@ -127,8 +129,10 @@ compare_lineages <- function(taxon_a, taxon_b, verbose = FALSE) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' shared_clades("Tyrannosaurus", "Velociraptor")
 #' shared_clades("Tyrannosaurus", "Homo")
+#' }
 shared_clades <- function(taxon_a, taxon_b, verbose = FALSE) {
   lin_a <- get_lineage(taxon_a, verbose = verbose)
   lin_b <- get_lineage(taxon_b, verbose = verbose)
@@ -153,9 +157,11 @@ shared_clades <- function(taxon_a, taxon_b, verbose = FALSE) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' is_member("Tyrannosaurus", "Theropoda")    # TRUE
 #' is_member("Triceratops", "Theropoda")      # FALSE
 #' is_member("Homo", "Amniota")               # TRUE
+#' }
 is_member <- function(taxon, clade, verbose = FALSE) {
   lin <- get_lineage(taxon, verbose = verbose)
   if (is.null(lin)) return(NULL)
@@ -177,10 +183,12 @@ is_member <- function(taxon, clade, verbose = FALSE) {
 #'
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxa <- c("Tyrannosaurus", "Triceratops", "Velociraptor",
 #'           "Brachiosaurus", "Homo")
 #' filter_clade(taxa, "Theropoda")
 #' filter_clade(taxa, "Dinosauria")
+#' }
 filter_clade <- function(taxa, clade, verbose = FALSE) {
   keep <- vapply(taxa, function(t) {
     result <- is_member(t, clade, verbose = verbose)
@@ -202,9 +210,11 @@ filter_clade <- function(taxa, clade, verbose = FALSE) {
 #' @return Invisibly returns `x`. Called for side effects (plotting).
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 #' cl <- taxo_cluster(taxa)
 #' plot(cl)
+#' }
 plot.taxodist_cluster <- function(x, main = "Taxonomic Clustering",
                                   xlab = "",
                                   sub  = paste("Method:", x$hclust$method),
@@ -228,9 +238,11 @@ plot.taxodist_cluster <- function(x, main = "Taxonomic Clustering",
 #' @return Invisibly returns `x`. Called for side effects (plotting).
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxa <- c("Tyrannosaurus", "Velociraptor", "Triceratops", "Brachiosaurus")
 #' ord <- taxo_ordinate(taxa)
 #' plot(ord)
+#' }
 plot.taxodist_ord <- function(x, main   = "Taxonomic Ordination (PCoA)",
                               xlab   = "PC1",
                               ylab   = "PC2",
@@ -306,8 +318,10 @@ summary.taxodist_ord <- function(object, ...) {
 #'   If fewer than two taxa are supplied, plotting is skipped.
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxa <- c("Tyrannosaurus", "Velociraptor", "Homo", "Panthera", "Quercus")
 #' taxo_heatmap(taxa, col = hcl.colors(12, "YlOrRd"), progress = FALSE)
+#' }
 taxo_heatmap <- function(taxa, ..., verbose = FALSE, progress = TRUE,
                          metric = "reciprocal") {
   d <- if (inherits(taxa, "dist")) {
@@ -358,8 +372,10 @@ taxo_heatmap <- function(taxa, ..., verbose = FALSE, progress = TRUE,
 #' @seealso [mrca()], [shared_clades()], [compare_lineages()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' taxo_path("Tyrannosaurus", "Velociraptor")
 #' taxo_path("Tyrannosaurus", "Homo")
+#' }
 taxo_path <- function(taxon_a, taxon_b, verbose = FALSE) {
   lin_a <- get_lineage(taxon_a, verbose = verbose)
   lin_b <- get_lineage(taxon_b, verbose = verbose)
@@ -459,3 +475,44 @@ print.taxodist_focal <- function(x, ...) {
   print.data.frame(x, ...)
   invisible(x)
 }
+
+# -- HTML and regular-expression helpers -----------------------------------
+#
+# The Taxonomicon pages are parsed with xml2 and base R only. XPath
+# expressions replace the CSS selectors, and the regular-expression helpers
+# use PCRE with Unicode-aware classes ((*UCP): \s also matches no-break
+# spaces, \w matches non-ASCII letters), as the ICU engine of stringr did.
+
+# Links to taxon tree pages, anywhere below a node.
+.taxon_tree_links <- ".//a[contains(@href, 'TaxonTree')]"
+
+# The element with the given id, anywhere below a node.
+.xpath_id <- function(id) paste0(".//*[@id='", id, "']")
+
+.ucp <- function(pattern) paste0("(*UCP)", pattern)
+
+# Removes the first match of `pattern` from every element of `x`.
+.re_remove <- function(x, pattern) sub(.ucp(pattern), "", x, perl = TRUE)
+
+# Removes every match of `pattern` from every element of `x`.
+.re_remove_all <- function(x, pattern) gsub(.ucp(pattern), "", x, perl = TRUE)
+
+# First match of `pattern` in every element of `x`; NA where there is none.
+.re_extract <- function(x, pattern) {
+  start <- regexpr(.ucp(pattern), x, perl = TRUE)
+  hit <- !is.na(start) & start > 0L
+  out <- rep(NA_character_, length(x))
+  length_of_match <- attr(start, "match.length")
+  out[hit] <- substring(x[hit], start[hit], start[hit] + length_of_match[hit] - 1L)
+  out
+}
+
+# First capture group of the first match of `pattern` in every element of
+# `x`; NA where there is no match.
+.re_capture <- function(x, pattern) {
+  groups <- regmatches(x, regexec(.ucp(pattern), x, perl = TRUE))
+  vapply(groups, function(g) if (length(g) >= 2L) g[[2L]] else NA_character_, character(1))
+}
+# TRUE when any element is empty or only whitespace (as nzchar(trimws(x)) is FALSE),
+# in one pass; x has no missing values.
+.any_blank <- function(x) any(grepl("^[ \t\r\n]*$", x, perl = TRUE))

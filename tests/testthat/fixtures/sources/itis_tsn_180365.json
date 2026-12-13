@@ -1,0 +1,16 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"tsn:180365",
+      "fl":"tsn,hierarchySoFarWRanks",
+      "rows":"100",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"numFoundExact":true,"docs":[
+      {
+        "tsn":"180365",
+        "hierarchySoFarWRanks":["180365:$Kingdom:Animalia$Subkingdom:Bilateria$Infrakingdom:Deuterostomia$Phylum:Chordata$Subphylum:Vertebrata$Infraphylum:Gnathostomata$Superclass:Tetrapoda$Class:Mammalia$Subclass:Theria$Infraclass:Eutheria$Order:Rodentia$Suborder:Myomorpha$Superfamily:Muroidea$Family:Muridae$Subfamily:Murinae$Genus:Mus$"]}]
+  }}
+
+

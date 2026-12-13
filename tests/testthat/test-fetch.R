@@ -4,7 +4,7 @@ test_that("get_taxonomicon_id returns NULL on network failure", {
   lookup_id <- taxodist:::.lookup_taxonomicon_id
   get_id <- function(...) lookup_id(...)$id
   clear_cache()
-  mockery::stub(lookup_id, "httr::RETRY", function(...) NULL)
+  mockery::stub(lookup_id, ".http_request", function(...) NULL)
   expect_warning(result <- get_id("Tyrannosaurus"), "Cannot reach")
   expect_null(result)
 })
@@ -14,8 +14,7 @@ test_that("get_taxonomicon_id returns NULL on bad status", {
   get_id <- function(...) lookup_id(...)$id
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 404L)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 404L, text = ""))
   expect_warning(result <- get_id("Tyrannosaurus"), "Cannot reach")
   expect_null(result)
 })
@@ -25,12 +24,10 @@ test_that("get_taxonomicon_id returns NULL on an unparseable response", {
   get_id <- function(...) lookup_id(...)$id
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) "not html")
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = "not html"))
   mockery::stub(
     get_taxonomicon_id,
-    "rvest::read_html",
+    "xml2::read_html",
     function(...) stop("parse failure")
   )
   expect_warning(
@@ -42,7 +39,7 @@ test_that("get_taxonomicon_id returns NULL on an unparseable response", {
 
 test_that("get_lineage_by_id returns NULL on network failure", {
   clear_cache()
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) NULL)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) NULL)
   result <- get_lineage_by_id("12345")
   expect_null(result)
 })
@@ -58,7 +55,7 @@ test_that("get_taxonomicon_id verbose prints warning on network failure", {
   lookup_id <- taxodist:::.lookup_taxonomicon_id
   get_id <- function(...) lookup_id(...)$id
   clear_cache()
-  mockery::stub(lookup_id, "httr::RETRY", function(...) NULL)
+  mockery::stub(lookup_id, ".http_request", function(...) NULL)
   expect_warning(get_id("Drosophila", verbose = TRUE), "Cannot reach")
 })
 
@@ -67,25 +64,22 @@ test_that("get_taxonomicon_id verbose prints warning on bad status", {
   get_id <- function(...) lookup_id(...)$id
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 503L)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 503L, text = ""))
   expect_warning(get_id("Drosophila", verbose = TRUE), "Cannot reach")
 })
 
 test_that("get_lineage_by_id verbose prints warning on network failure", {
   clear_cache()
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) NULL)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) NULL)
   expect_no_error(get_lineage_by_id("00000", verbose = TRUE))
 })
 
 test_that("get_lineage_by_id returns NULL when lineage is empty after cleaning", {
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content",
-                function(...) "<html><body></body></html>")
-  mockery::stub(get_lineage_by_id, "rvest::read_html",
+  mockery::stub(get_lineage_by_id, ".http_request",
+                function(...) list(status = 200L, text = "<html><body></body></html>"))
+  mockery::stub(get_lineage_by_id, "xml2::read_html",
                 function(...) xml2::read_html("<html><body></body></html>"))
   result <- get_lineage_by_id("empty_page")
   expect_null(result)
@@ -94,12 +88,10 @@ test_that("get_lineage_by_id returns NULL when lineage is empty after cleaning",
 test_that("get_lineage_by_id returns NULL when the response cannot be parsed", {
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) "not html")
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = "not html"))
   mockery::stub(
     get_lineage_by_id,
-    "rvest::read_html",
+    "xml2::read_html",
     function(...) stop("parse failure")
   )
   expect_null(get_lineage_by_id("12345", verbose = TRUE))
@@ -108,8 +100,7 @@ test_that("get_lineage_by_id returns NULL when the response cannot be parsed", {
 test_that("get_lineage_by_id returns NULL on bad HTTP status", {
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 404L)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 404L, text = ""))
   result <- get_lineage_by_id("99999")
   expect_null(result)
 })
@@ -117,15 +108,14 @@ test_that("get_lineage_by_id returns NULL on bad HTTP status", {
 test_that("get_lineage_by_id verbose prints warning on bad status", {
   clear_cache()
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 503L)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 503L, text = ""))
   expect_no_error(get_lineage_by_id("99999", verbose = TRUE))
 })
 
 test_that("get_lineage_by_id with clean = FALSE returns NULL on network failure", {
   clear_cache()
   assign("lin_clean_test", NULL, envir = taxodist:::.taxodist_cache)
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) NULL)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) NULL)
   result <- get_lineage_by_id("clean_test", clean = FALSE)
   expect_null(result)
 })
@@ -142,9 +132,7 @@ test_that("get_taxonomicon_id parses HTML and returns id", {
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   mockery::stub(lookup_id, "get_lineage_by_id", function(...) c("Biota", "Animalia"))
   result <- get_id("Carnotaurus")
   expect_equal(result, "12345")
@@ -166,9 +154,7 @@ test_that("get_taxonomicon_id skips astronomical entries", {
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   mockery::stub(lookup_id, "get_lineage_by_id", function(...) c("Biota", "Animalia"))
   result <- get_id("Carnotaurus", verbose = TRUE)
   expect_equal(result, "12345")
@@ -190,9 +176,7 @@ test_that("get_taxonomicon_id skips row matching both bio and astronomical keywo
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   mockery::stub(lookup_id, "get_lineage_by_id", function(...) c("Biota", "Animalia"))
   result <- get_id("Pterodactylus", verbose = TRUE)
   expect_equal(result, "42042")
@@ -210,9 +194,7 @@ test_that("get_taxonomicon_id returns NULL when bio row has no tree link", {
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   result <- get_id("Quercus", verbose = TRUE)
   expect_null(result)
 })
@@ -228,9 +210,7 @@ test_that("get_lineage_by_id parses HTML and returns lineage", {
       <a href="TaxonTree.aspx?id=5&src=0">Carnotaurus</a>
     </body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) fake_html)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   result <- get_lineage_by_id("12345", verbose = TRUE)
   expect_type(result, "character")
   expect_true("Dinosauria" %in% result)
@@ -285,20 +265,18 @@ test_that("taxo_search keeps diagnostics out of the public API", {
 test_that("taxo_search details report network, status, and parsing failures", {
   clear_cache()
   search_details <- taxodist:::.taxo_search_details
-  mockery::stub(search_details, "httr::RETRY", function(...) stop("Network error"))
+  mockery::stub(search_details, ".http_request", function(...) NULL)
   expect_equal(
     search_details("Bacteria", verbose = TRUE)$status,
     "retrieval_error"
   )
 
   fake_response <- structure(list(), class = "response")
-  mockery::stub(search_details, "httr::RETRY", function(...) fake_response)
-  mockery::stub(search_details, "httr::status_code", function(...) 503L)
+  mockery::stub(search_details, ".http_request", function(...) list(status = 503L, text = ""))
   expect_equal(search_details("Bacteria")$status, "retrieval_error")
 
-  mockery::stub(search_details, "httr::status_code", function(...) 200L)
-  mockery::stub(search_details, "httr::content", function(...) "not html")
-  mockery::stub(search_details, "rvest::read_html", function(...) {
+  mockery::stub(search_details, ".http_request", function(...) list(status = 200L, text = "not html"))
+  mockery::stub(search_details, "xml2::read_html", function(...) {
     stop("parse failure")
   })
   expect_message(
@@ -312,12 +290,9 @@ test_that("taxo_search returns NULL when no matches are found", {
   clear_cache()
   fake_response <- structure(list(), class = "response")
   search_details <- taxodist:::.taxo_search_details
-  mockery::stub(search_details, "httr::RETRY", function(...) fake_response)
-  mockery::stub(search_details, "httr::status_code", function(...) 200L)
   mockery::stub(
-    search_details,
-    "httr::content",
-    function(...) "<html><body><table></table></body></html>"
+    search_details, ".http_request",
+    function(...) list(status = 200L, text = "<html><body><table></table></body></html>")
   )
 
   details <- search_details("EmptyTaxon", verbose = TRUE)
@@ -358,9 +333,7 @@ test_that("taxo_search parses HTML, applies skips, dedups, and returns data.fram
 
   fake_response <- structure(list(), class = "response")
   search_details <- taxodist:::.taxo_search_details
-  mockery::stub(search_details, "httr::RETRY", function(...) fake_response)
-  mockery::stub(search_details, "httr::status_code", function(...) 200L)
-  mockery::stub(search_details, "httr::content", function(...) fake_html)
+  mockery::stub(search_details, ".http_request", function(...) list(status = 200L, text = fake_html))
 
   details <- search_details("Bacteria", verbose = TRUE)
   df <- details$results
@@ -385,9 +358,7 @@ test_that("get_taxonomicon_id skips entry whose lineage has no Biota", {
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   mockery::stub(lookup_id, "get_lineage_by_id",
                 function(...) c("NotBiota", "Animalia", "Dinosauria"))
   result <- get_id("Carnotaurus")
@@ -404,9 +375,7 @@ test_that("get_lineage_by_id truncates at own id when present in links", {
       <a href="TaxonTree.aspx?id=100&src=0">SomeChild</a>
     </body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) fake_html)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   result <- get_lineage_by_id("99")
   expect_true("Carnotaurus" %in% result)
   expect_false("SomeChild" %in% result)
@@ -455,9 +424,7 @@ test_that("get_lineage_by_id returns NULL when all links are filtered out", {
       <a href="TaxonTree.aspx?id=2&src=0">[unranked]</a>
     </body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) fake_html)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   result <- get_lineage_by_id("99999")
   expect_null(result)
 })
@@ -481,9 +448,7 @@ test_that("get_taxonomicon_id warns on multiple biological entries (coverage)", 
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   expect_warning(
     get_id("Nereis"),
     "Multiple valid biological entries"
@@ -492,12 +457,8 @@ test_that("get_taxonomicon_id warns on multiple biological entries (coverage)", 
 
 test_that("deduplication preserves order", {
   clear_cache()
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) {
-    structure(list(), class = "response")
-  })
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) "x")
-  mockery::stub(get_lineage_by_id, "rvest::read_html", function(...) {
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = "x"))
+  mockery::stub(get_lineage_by_id, "xml2::read_html", function(...) {
     xml2::read_html('
         <html><body>
           <a href="TaxonTree.aspx?id=1&src=0">Biota</a>
@@ -540,9 +501,7 @@ test_that("get_taxonomicon_id follows taxonomic redirects", {
       </tr>
     </table></body></html>'
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
   result <- get_id("Thelyphonida")
   expect_equal(result, "16197")
 })
@@ -566,9 +525,7 @@ test_that("get_taxonomicon_id skips rows with no Valid links", {
     </table></body></html>'
 
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
 
   result <- get_id("Good taxon")
   expect_equal(result, "222")
@@ -593,9 +550,7 @@ test_that("get_taxonomicon_id skips valid links missing numeric IDs", {
     </table></body></html>'
 
   fake_response <- structure(list(), class = "response")
-  mockery::stub(lookup_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(lookup_id, "httr::status_code", function(...) 200L)
-  mockery::stub(lookup_id, "httr::content", function(...) fake_html)
+  mockery::stub(lookup_id, ".http_request", function(...) list(status = 200L, text = fake_html))
 
   result <- get_id("Good taxon")
   expect_equal(result, "333")
@@ -626,9 +581,7 @@ test_that("get_lineage_by_id parses #divPageContent path with nav header and ᵀ
 
   fake_response <- structure(list(status_code = 200L), class = "response")
 
-  mockery::stub(get_lineage_by_id, "httr::RETRY", function(...) fake_response)
-  mockery::stub(get_lineage_by_id, "httr::status_code", function(...) 200L)
-  mockery::stub(get_lineage_by_id, "httr::content", function(...) fake_html)
+  mockery::stub(get_lineage_by_id, ".http_request", function(...) list(status = 200L, text = fake_html))
 
   lin <- get_lineage_by_id("28940")
 
@@ -640,17 +593,15 @@ test_that("get_lineage_by_id parses #divPageContent path with nav header and ᵀ
 
 test_that("taxonomicon_available reports whether the server answers", {
   up <- taxonomicon_available
-  mockery::stub(up, "httr::GET", function(...) structure(list(), class = "response"))
-  mockery::stub(up, "httr::status_code", function(...) 200L)
+  mockery::stub(up, ".http_request", function(...) list(status = 200L, text = ""))
   expect_true(up())
 
   error_page <- taxonomicon_available
-  mockery::stub(error_page, "httr::GET", function(...) structure(list(), class = "response"))
-  mockery::stub(error_page, "httr::status_code", function(...) 503L)
+  mockery::stub(error_page, ".http_request", function(...) list(status = 503L, text = ""))
   expect_false(error_page())
 
   down <- taxonomicon_available
-  mockery::stub(down, "httr::GET", function(...) stop("Timeout was reached"))
+  mockery::stub(down, ".http_request", function(...) NULL)
   expect_false(down(timeout = 0.5))
 
   expect_error(taxonomicon_available(timeout = 0), "positive number")

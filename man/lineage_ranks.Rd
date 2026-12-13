@@ -39,7 +39,9 @@ name. Many nodes are unranked clades (\code{"Clade"}). Ranks are used by the
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 lineage_ranks("Passer")
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

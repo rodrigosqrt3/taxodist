@@ -1,0 +1,59 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 1709094,
+      "name": "Quercus",
+      "rank": "subsection",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 47126,
+          "name": "Plantae",
+          "rank": "kingdom"
+        },
+        {
+          "id": 211194,
+          "name": "Tracheophyta",
+          "rank": "phylum"
+        },
+        {
+          "id": 47125,
+          "name": "Angiospermae",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47124,
+          "name": "Magnoliopsida",
+          "rank": "class"
+        },
+        {
+          "id": 47853,
+          "name": "Fagales",
+          "rank": "order"
+        },
+        {
+          "id": 47852,
+          "name": "Fagaceae",
+          "rank": "family"
+        },
+        {
+          "id": 47851,
+          "name": "Quercus",
+          "rank": "genus"
+        },
+        {
+          "id": 861029,
+          "name": "Quercus",
+          "rank": "subgenus"
+        },
+        {
+          "id": 861033,
+          "name": "Quercus",
+          "rank": "section"
+        }
+      ]
+    }
+  ]
+}

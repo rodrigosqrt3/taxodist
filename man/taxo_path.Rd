@@ -34,8 +34,10 @@ pipe into other functions.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxo_path("Tyrannosaurus", "Velociraptor")
 taxo_path("Tyrannosaurus", "Homo")
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

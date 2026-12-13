@@ -36,6 +36,8 @@ export(read_taxodist_bundle)
 export(save_cache)
 export(shared_clades)
 export(taxo_bundle)
+export(taxo_checklists)
+export(taxo_clean_names)
 export(taxo_cluster)
 export(taxo_dissimilarity)
 export(taxo_distance)
@@ -52,22 +54,4 @@ export(taxo_sources)
 export(taxo_tree)
 export(taxonomicon_available)
 export(write_taxodist_bundle)
-importFrom(httr,
-  RETRY,
-  add_headers,
-  content,
-  status_code
-)
-importFrom(rvest,
-  html_attr,
-  html_element,
-  html_elements,
-  html_text,
-  read_html
-)
-importFrom(stringr,
-  str_extract,
-  str_remove,
-  str_remove_all,
-  str_trim
-)
+useDynLib(taxodist, .registration = TRUE)

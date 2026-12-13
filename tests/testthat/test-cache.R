@@ -106,7 +106,7 @@ test_that("cache is used on second call to get_taxonomicon_id", {
   clear_cache()
   assign("id_Tyrannosaurus", "50841", envir = taxodist:::.taxodist_cache)
   call_count <- 0L
-  mockery::stub(lookup_id, "httr::RETRY", function(...) {
+  mockery::stub(lookup_id, ".http_request", function(...) {
     call_count <<- call_count + 1L
     NULL
   })

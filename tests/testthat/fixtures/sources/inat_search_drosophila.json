@@ -1,0 +1,245 @@
+{
+  "total_results": 468,
+  "results": [
+    {
+      "id": 67740,
+      "name": "Drosophila",
+      "rank": "genus",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1709728,
+      "name": "Drosophila",
+      "rank": "subgenus",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 311582,
+      "name": "Drosophila suzukii",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1409656,
+      "name": "Drosophila melanogaster",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1164562,
+      "name": "Drosophila repleta",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 67743,
+      "name": "Drosophila melanogaster",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1630650,
+      "name": "Drosophila immigrans",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 329845,
+      "name": "Drosophila immigrans",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 329848,
+      "name": "Drosophila repleta",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 319484,
+      "name": "Drosophila hydei",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 388746,
+      "name": "Drosophila busckii",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1409657,
+      "name": "Drosophila obscura",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1628099,
+      "name": "Drosophila quinaria",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 551022,
+      "name": "Hirtodrosophila",
+      "rank": "genus",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 737831,
+      "name": "Hirtodrosophila confusa",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1630652,
+      "name": "Drosophila funebris",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 388757,
+      "name": "Drosophila funebris",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1630651,
+      "name": "Drosophila tripunctata",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 820735,
+      "name": "Drosophila tripunctata",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 329849,
+      "name": "Drosophila simulans",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1630653,
+      "name": "Drosophila testacea",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 633725,
+      "name": "Drosophila guttifera",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 344690,
+      "name": "Drosophila subobscura",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 622982,
+      "name": "Drosophila phalerata",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 631333,
+      "name": "Drosophila testacea",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 563663,
+      "name": "Drosophila falleni",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1513119,
+      "name": "Drosophila calloptera",
+      "rank": "complex",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 1436473,
+      "name": "Drosophila mercatorum",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 764720,
+      "name": "Drosophila transversa",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    },
+    {
+      "id": 601740,
+      "name": "Drosophila kuntzei",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": []
+    }
+  ]
+}

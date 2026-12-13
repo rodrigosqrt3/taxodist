@@ -72,6 +72,14 @@
 #'   spaced by at least 0.4 s (0.12 s with an API key).
 #' - `taxodist.ncbi_api_key`: NCBI API key; defaults to the `NCBI_API_KEY`
 #'   environment variable.
+#' - `taxodist.col_dataset`: release of the Catalogue of Life (a ChecklistBank
+#'   dataset key such as `"317052"`) used by `source = "col"`; the environment
+#'   variable `TAXODIST_COL_DATASET` takes precedence. Defaults to the latest
+#'   release.
+#' - `taxodist.ncbi_taxdump`: path to an NCBI taxdump (the directory with
+#'   `nodes.dmp` and `names.dmp`, or `taxdump.tar.gz` / `taxdump.zip`).
+#'   When set, `source = "ncbi"` is answered offline from it; the environment
+#'   variable `TAXODIST_NCBI_TAXDUMP` takes precedence. See [taxo_sources()].
 #' - `taxodist.rank_levels`: ranks used by the `"ranked"` metric.
 #'
 #' @references
@@ -89,4 +97,5 @@
 #'
 #' @name taxodist-package
 #' @aliases taxodist
+#' @useDynLib taxodist, .registration = TRUE
 "_PACKAGE"

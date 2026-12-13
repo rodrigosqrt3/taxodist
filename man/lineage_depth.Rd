@@ -21,7 +21,9 @@ This reflects how deeply nested the taxon is within the taxonomic hierarchy.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 lineage_depth("Tyrannosaurus")   # deep — many intermediate clades
 lineage_depth("Biota")           # shallow — near root
+}
 \dontshow{\}) # examplesIf}
 }

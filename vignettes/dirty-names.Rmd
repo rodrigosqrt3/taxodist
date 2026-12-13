@@ -1,0 +1,65 @@
+---
+title: "Dirty Names, Misspellings and More Checklists"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Dirty Names, Misspellings and More Checklists}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(taxodist)
+```
+
+Names in real data rarely arrive ready for a taxonomic database: authorship,
+`sp.`, `cf.`, underscores, capital letters, typos. This vignette shows the
+three tools `taxodist` has for that, and how to reach more checklists than the
+default ones. Chunks that need the internet are shown but not run.
+
+## Cleaning names
+
+`taxo_clean_names()` works offline and says what it changed:
+
+```{r clean}
+taxo_clean_names(c(
+  "Panthera leo (Linnaeus, 1758)", "Quercus robur L.", "Carex sp.",
+  "Rana cf. temporaria", "homo_sapiens", "Salix alba var. vitellina"
+))
+```
+
+`taxo_resolve(..., clean = TRUE)` does this before the lookup and keeps the
+account in the `cleaning` attribute of the result.
+
+## Misspelled names
+
+`fuzzy = TRUE` matches approximately the names that were not found. `"ott"`,
+`"gbif"`, `"worms"` and `"irmng"` have a service for it; for every other source
+(but The Taxonomicon) the GBIF Backbone proposes the corrected name and the
+source looks it up exactly. An answer
+is accepted only within `max_distance` edits (default 2) of the name, and every
+approximate match is listed in the `fuzzy` attribute:
+
+```{r fuzzy, eval=FALSE}
+res <- taxo_resolve(c("Homo sapiem", "Panthera leoo"), source = "gbif", fuzzy = TRUE)
+attr(res, "fuzzy")
+```
+
+## More checklists
+
+`source = "col"` reads any checklist of ChecklistBank. `taxo_checklists()`
+finds them, and a few have a short name:
+
+```{r checklists, eval=FALSE}
+taxo_checklists("fungorum")
+options(taxodist.col_dataset = "unite")   # DNA-based fungal species
+taxo_resolve("Amanita muscaria", source = "col")
+```
+
+The short names are `"wfo"` (World Flora Online), `"fungorum"` (Species
+Fungorum Plus), `"lpsn"` (prokaryotes), `"unite"`, `"algaebase"` (CC BY-NC,
+2021 release), `"ioc"` and `"clements"` (birds), `"mdd"` (mammals), `"reptiles"`,
+`"fishbase"` and `"eschmeyer"` (fishes), `"ictv"` (viruses), `"osf"`
+(Orthoptera), `"nemys"` (nematodes), `"spiders"`, `"ants"`, `"odonata"`,
+`"collembola"`, `"forams"`, `"ostracoda"`, `"plecoptera"` and `"mollusca"`. Lineages are those of the chosen checklist, so distances differ
+between checklists.

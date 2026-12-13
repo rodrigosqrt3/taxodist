@@ -20,8 +20,10 @@
 #'   [compare_bundles()]
 #' @export
 #' @examplesIf taxonomicon_available()
+#' \donttest{
 #' bundle <- taxo_bundle(c("Tyrannosaurus", "Triceratops", "Homo"))
 #' distance_matrix(bundle)
+#' }
 taxo_bundle <- function(taxa,
                         ambiguity = c("warn", "first", "error"),
                         verbose = FALSE,

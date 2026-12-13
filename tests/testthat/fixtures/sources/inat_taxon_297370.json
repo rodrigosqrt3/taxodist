@@ -1,0 +1,79 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 297370,
+      "name": "Demodex brevis",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 47120,
+          "name": "Arthropoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 245097,
+          "name": "Chelicerata",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47119,
+          "name": "Arachnida",
+          "rank": "class"
+        },
+        {
+          "id": 52788,
+          "name": "Acari",
+          "rank": "subclass"
+        },
+        {
+          "id": 129763,
+          "name": "Acariformes",
+          "rank": "superorder"
+        },
+        {
+          "id": 83740,
+          "name": "Trombidiformes",
+          "rank": "order"
+        },
+        {
+          "id": 55597,
+          "name": "Prostigmata",
+          "rank": "suborder"
+        },
+        {
+          "id": 635810,
+          "name": "Eleutherengona",
+          "rank": "infraorder"
+        },
+        {
+          "id": 635847,
+          "name": "Raphignathae",
+          "rank": "parvorder"
+        },
+        {
+          "id": 635920,
+          "name": "Cheyletoidea",
+          "rank": "superfamily"
+        },
+        {
+          "id": 373004,
+          "name": "Demodecidae",
+          "rank": "family"
+        },
+        {
+          "id": 249578,
+          "name": "Demodex",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+1	|	root	|		|	scientific name	|
+2759	|	Eukaryota	|		|	scientific name	|
+3193	|	Embryophyta	|		|	scientific name	|
+3398	|	Magnoliopsida	|		|	scientific name	|
+3502	|	Fagales	|		|	scientific name	|
+3503	|	Fagaceae	|		|	scientific name	|
+3511	|	Quercus	|		|	scientific name	|
+4751	|	Fungi	|		|	scientific name	|
+5204	|	Basidiomycota	|		|	scientific name	|
+5302	|	Agaricomycotina	|		|	scientific name	|
+5338	|	Agaricales	|		|	scientific name	|
+6072	|	Eumetazoa	|		|	scientific name	|
+6340	|	Annelida	|		|	scientific name	|
+6341	|	Polychaeta	|		|	scientific name	|
+6348	|	Phyllodocida	|		|	scientific name	|
+6351	|	Nereis	|		|	scientific name	|
+6656	|	Arthropoda	|		|	scientific name	|
+6960	|	Hexapoda	|		|	scientific name	|
+7147	|	Diptera	|		|	scientific name	|
+7203	|	Brachycera	|		|	scientific name	|
+7214	|	Drosophilidae	|		|	scientific name	|
+7215	|	Drosophila	|	Drosophila <flies,genus>	|	scientific name	|
+7496	|	Pterygota	|	Pterygota <insects>	|	scientific name	|
+7711	|	Chordata	|		|	scientific name	|
+7742	|	Vertebrata	|	Vertebrata <vertebrates>	|	scientific name	|
+7776	|	Gnathostomata	|	Gnathostomata <vertebrates>	|	scientific name	|
+8287	|	Sarcopterygii	|		|	scientific name	|
+9347	|	Eutheria	|		|	scientific name	|
+9443	|	Primates	|		|	scientific name	|
+9526	|	Catarrhini	|		|	scientific name	|
+9596	|	Pan	|		|	scientific name	|
+9598	|	Pan troglodytes	|		|	scientific name	|
+9604	|	Hominidae	|		|	scientific name	|
+9605	|	Homo	|		|	scientific name	|
+9606	|	Homo sapiens	|		|	scientific name	|
+9606	|	human	|		|	genbank common name	|
+9989	|	Rodentia	|		|	scientific name	|
+10066	|	Muridae	|		|	scientific name	|
+10088	|	Mus	|	Mus <genus>	|	scientific name	|
+32281	|	Drosophila	|	Drosophila <flies,subgenus>	|	scientific name	|
+32523	|	Tetrapoda	|		|	scientific name	|
+32524	|	Amniota	|		|	scientific name	|
+32525	|	Theria	|	Theria <mammals>	|	scientific name	|
+33090	|	Viridiplantae	|		|	scientific name	|
+33154	|	Opisthokonta	|		|	scientific name	|
+33208	|	Metazoa	|		|	scientific name	|
+33213	|	Bilateria	|		|	scientific name	|
+33317	|	Protostomia	|		|	scientific name	|
+33340	|	Neoptera	|		|	scientific name	|
+33392	|	Endopterygota	|		|	scientific name	|
+33511	|	Deuterostomia	|		|	scientific name	|
+35493	|	Streptophyta	|		|	scientific name	|
+39107	|	Murinae	|		|	scientific name	|
+39820	|	Nereididae	|		|	scientific name	|
+40674	|	Mammalia	|		|	scientific name	|
+43733	|	Muscomorpha	|		|	scientific name	|
+43738	|	Schizophora	|		|	scientific name	|
+43741	|	Acalyptratae	|		|	scientific name	|
+43746	|	Ephydroidea	|		|	scientific name	|
+43845	|	Drosophilinae	|		|	scientific name	|
+46877	|	Drosophilini	|		|	scientific name	|
+50557	|	Insecta	|		|	scientific name	|
+58023	|	Tracheophyta	|		|	scientific name	|
+58024	|	Spermatophyta	|		|	scientific name	|
+71240	|	eudicotyledons	|		|	scientific name	|
+71275	|	rosids	|		|	scientific name	|
+78536	|	Euphyllophyta	|		|	scientific name	|
+85512	|	Dicondylia	|		|	scientific name	|
+88770	|	Panarthropoda	|		|	scientific name	|
+89593	|	Craniata	|	Craniata <chordates>	|	scientific name	|
+91827	|	Gunneridae	|		|	scientific name	|
+91835	|	fabids	|		|	scientific name	|
+105390	|	Errantia	|		|	scientific name	|
+117570	|	Teleostomi	|		|	scientific name	|
+117571	|	Euteleostomi	|		|	scientific name	|
+131221	|	Streptophytina	|		|	scientific name	|
+131567	|	cellular organisms	|		|	scientific name	|
+155619	|	Agaricomycetes	|		|	scientific name	|
+184208	|	Psathyrellaceae	|		|	scientific name	|
+197562	|	Pancrustacea	|		|	scientific name	|
+197563	|	Mandibulata	|		|	scientific name	|
+207598	|	Homininae	|		|	scientific name	|
+314146	|	Euarchontoglires	|		|	scientific name	|
+314147	|	Glires	|		|	scientific name	|
+314293	|	Simiiformes	|		|	scientific name	|
+314295	|	Hominoidea	|		|	scientific name	|
+337687	|	Muroidea	|		|	scientific name	|
+376913	|	Haplorrhini	|		|	scientific name	|
+451864	|	Dikarya	|		|	scientific name	|
+452333	|	Agaricomycetidae	|		|	scientific name	|
+480117	|	Cyclorrhapha	|		|	scientific name	|
+480118	|	Eremoneura	|		|	scientific name	|
+862507	|	Mus	|	Mus <subgenus>	|	scientific name	|
+1206794	|	Ecdysozoa	|		|	scientific name	|
+1206795	|	Lophotrochozoa	|		|	scientific name	|
+1338369	|	Dipnotetrapodomorpha	|		|	scientific name	|
+1437010	|	Boreoeutheria	|		|	scientific name	|
+1437183	|	Mesangiospermae	|		|	scientific name	|
+1437201	|	Pentapetalae	|		|	scientific name	|
+1963758	|	Myomorpha	|		|	scientific name	|
+2081351	|	Drosophila	|	Drosophila <basidiomycete fungi>	|	scientific name	|
+2697495	|	Spiralia	|		|	scientific name	|
+2982305	|	Agaricineae	|		|	scientific name	|
+3701028	|	Altocrustacea	|		|	scientific name	|
+3701030	|	Allotriocarida	|		|	scientific name	|
+3701061	|	Eumetabola	|		|	scientific name	|
+3701062	|	Aparaglossata	|		|	scientific name	|
+3701063	|	Panorpida	|		|	scientific name	|

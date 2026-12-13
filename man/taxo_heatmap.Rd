@@ -34,7 +34,9 @@ represent smaller distances (closer relatives).
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 taxa <- c("Tyrannosaurus", "Velociraptor", "Homo", "Panthera", "Quercus")
 taxo_heatmap(taxa, col = hcl.colors(12, "YlOrRd"), progress = FALSE)
+}
 \dontshow{\}) # examplesIf}
 }

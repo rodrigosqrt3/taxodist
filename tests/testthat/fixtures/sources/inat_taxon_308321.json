@@ -1,0 +1,59 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 308321,
+      "name": "Pulex irritans",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 47120,
+          "name": "Arthropoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 372739,
+          "name": "Hexapoda",
+          "rank": "subphylum"
+        },
+        {
+          "id": 47158,
+          "name": "Insecta",
+          "rank": "class"
+        },
+        {
+          "id": 184884,
+          "name": "Pterygota",
+          "rank": "subclass"
+        },
+        {
+          "id": 83204,
+          "name": "Siphonaptera",
+          "rank": "order"
+        },
+        {
+          "id": 122217,
+          "name": "Pulicoidea",
+          "rank": "superfamily"
+        },
+        {
+          "id": 122216,
+          "name": "Pulicidae",
+          "rank": "family"
+        },
+        {
+          "id": 252828,
+          "name": "Pulex",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

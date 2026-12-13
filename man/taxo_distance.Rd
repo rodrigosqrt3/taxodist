@@ -78,6 +78,7 @@ Lineages without a shared root have infinite distance, except under
 
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 # Distance between two theropods
 taxo_distance("Tyrannosaurus", "Velociraptor")
 
@@ -87,6 +88,7 @@ taxo_distance("Tyrannosaurus", "Quercus")
 # The same pair under other metrics
 taxo_distance("Tyrannosaurus", "Velociraptor", metric = "path")
 taxo_distance("Tyrannosaurus", "Velociraptor", metric = "ranked")
+}
 \dontshow{\}) # examplesIf}
 }
 \references{

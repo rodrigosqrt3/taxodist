@@ -37,8 +37,10 @@ The bundle can be written to a language-independent JSON file with
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 bundle <- taxo_bundle(c("Tyrannosaurus", "Triceratops", "Homo"))
 distance_matrix(bundle)
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

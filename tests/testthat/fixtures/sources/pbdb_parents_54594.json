@@ -1,0 +1,21 @@
+{
+"elapsed_time":0.00746,
+"records": [
+{"orig_no":"28595","taxon_no":"28595","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Life","accepted_no":"28595","accepted_rank":"unranked clade","accepted_name":"Life","parent_no":"0","reference_no":"12782","is_extant":"extant","n_occs":1953053},
+{"orig_no":"1","taxon_no":"306691","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Eukaryota","accepted_no":"1","accepted_rank":"unranked clade","accepted_name":"Eukaryota","parent_no":"28595","reference_no":"64730","is_extant":"extant","n_occs":583958},
+{"orig_no":"54311","taxon_no":"54311","record_type":"txn","taxon_rank":"kingdom","taxon_name":"Plantae","accepted_no":"54311","accepted_rank":"kingdom","accepted_name":"Plantae","parent_no":"1","reference_no":"35418","is_extant":"extant","n_occs":153568},
+{"orig_no":"114017","taxon_no":"114017","record_type":"txn","taxon_rank":"subkingdom","taxon_name":"Viridiplantae","accepted_no":"114017","accepted_rank":"subkingdom","accepted_name":"Viridiplantae","parent_no":"54311","reference_no":"9159","is_extant":"extant","n_occs":131997},
+{"orig_no":"518962","taxon_no":"518963","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Streptophyta","accepted_no":"518962","accepted_rank":"unranked clade","accepted_name":"Streptophyta","parent_no":"114017","reference_no":"55830","is_extant":"extant","n_occs":126994},
+{"orig_no":"250231","taxon_no":"518964","record_type":"txn","taxon_rank":"superphylum","taxon_name":"Embryophyta","accepted_no":"250231","accepted_rank":"superphylum","accepted_name":"Embryophyta","parent_no":"518962","reference_no":"43508","is_extant":"extant","n_occs":126585},
+{"orig_no":"55150","taxon_no":"307351","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Tracheophyta","accepted_no":"55150","accepted_rank":"unranked clade","accepted_name":"Tracheophyta","parent_no":"250231","reference_no":"9410","is_extant":"extant","n_occs":110698},
+{"orig_no":"55350","taxon_no":"55350","record_type":"txn","taxon_rank":"phylum","taxon_name":"Spermatophyta","accepted_no":"55350","accepted_rank":"phylum","accepted_name":"Spermatophyta","parent_no":"55150","reference_no":"4023","is_extant":"extant","n_occs":51038},
+{"orig_no":"54885","taxon_no":"452804","record_type":"txn","flags":"F","taxon_rank":"class","taxon_name":"Angiospermae","accepted_no":"54885","accepted_rank":"class","accepted_name":"Angiospermae","parent_no":"55350","reference_no":"78993","is_extant":"extant","n_occs":44357},
+{"orig_no":"307406","taxon_no":"307406","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Rosids","accepted_no":"307406","accepted_rank":"unranked clade","accepted_name":"Rosids","parent_no":"54885","reference_no":"52945","is_extant":"extant","n_occs":17348},
+{"orig_no":"466625","taxon_no":"466625","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Eurosids","accepted_no":"466625","accepted_rank":"unranked clade","accepted_name":"Eurosids","parent_no":"307406","reference_no":"76151","is_extant":"extant","n_occs":16206},
+{"orig_no":"307407","taxon_no":"307407","record_type":"txn","taxon_rank":"unranked clade","taxon_name":"Fabid","accepted_no":"307407","accepted_rank":"unranked clade","accepted_name":"Fabid","parent_no":"466625","reference_no":"52945","is_extant":"extant","n_occs":12823},
+{"orig_no":"54902","taxon_no":"54902","record_type":"txn","taxon_rank":"order","taxon_name":"Fagales","accepted_no":"54902","accepted_rank":"order","accepted_name":"Fagales","parent_no":"307407","reference_no":"45908","is_extant":"extant","n_occs":6532},
+{"orig_no":"52764","taxon_no":"52764","record_type":"txn","taxon_rank":"family","taxon_name":"Fagaceae","accepted_no":"52764","accepted_rank":"family","accepted_name":"Fagaceae","parent_no":"54902","reference_no":"45893","is_extant":"extant","n_occs":1215},
+{"orig_no":"54594","taxon_no":"54594","record_type":"txn","flags":"B","taxon_rank":"genus","taxon_name":"Quercus","accepted_no":"54594","accepted_rank":"genus","accepted_name":"Quercus","parent_no":"52764","reference_no":"8628","is_extant":"extant","n_occs":686}
+]
+}
+

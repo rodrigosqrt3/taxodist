@@ -23,7 +23,9 @@ before running distance computations.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 check_coverage(c("Tyrannosaurus", "Velociraptor", "Fakeosaurus"))
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{

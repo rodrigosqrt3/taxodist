@@ -1,0 +1,16 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"tsn:19276",
+      "fl":"tsn,hierarchySoFarWRanks",
+      "rows":"100",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"numFoundExact":true,"docs":[
+      {
+        "tsn":"19276",
+        "hierarchySoFarWRanks":["19276:$Kingdom:Plantae$Subkingdom:Viridiplantae$Infrakingdom:Streptophyta$Superdivision:Embryophyta$Division:Tracheophyta$Subdivision:Spermatophytina$Class:Magnoliopsida$Superorder:Rosanae$Order:Fagales$Family:Fagaceae$Genus:Quercus$"]}]
+  }}
+
+

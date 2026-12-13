@@ -1,0 +1,59 @@
+{
+  "total_results": 1,
+  "results": [
+    {
+      "id": 903463,
+      "name": "Enterobius vermicularis",
+      "rank": "species",
+      "is_active": true,
+      "current_synonymous_taxon_ids": null,
+      "ancestors": [
+        {
+          "id": 1,
+          "name": "Animalia",
+          "rank": "kingdom"
+        },
+        {
+          "id": 54960,
+          "name": "Nematoda",
+          "rank": "phylum"
+        },
+        {
+          "id": 551611,
+          "name": "Chromadorea",
+          "rank": "class"
+        },
+        {
+          "id": 551612,
+          "name": "Chromadoria",
+          "rank": "subclass"
+        },
+        {
+          "id": 127139,
+          "name": "Rhabditida",
+          "rank": "order"
+        },
+        {
+          "id": 699294,
+          "name": "Spirurina",
+          "rank": "suborder"
+        },
+        {
+          "id": 1070883,
+          "name": "Oxyuroidea",
+          "rank": "superfamily"
+        },
+        {
+          "id": 371886,
+          "name": "Oxyuridae",
+          "rank": "family"
+        },
+        {
+          "id": 622719,
+          "name": "Enterobius",
+          "rank": "genus"
+        }
+      ]
+    }
+  ]
+}

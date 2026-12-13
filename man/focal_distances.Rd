@@ -46,9 +46,11 @@ taxon is close or distant.
 }
 \examples{
 \dontshow{if (taxonomicon_available()) withAutoprint(\{ # examplesIf}
+\donttest{
 community <- c("Velociraptor", "Triceratops", "Brachiosaurus",
                "Allosaurus", "Homo", "Quercus")
 focal_distances("Tyrannosaurus", community)
+}
 \dontshow{\}) # examplesIf}
 }
 \seealso{
