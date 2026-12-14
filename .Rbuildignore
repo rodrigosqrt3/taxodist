@@ -20,6 +20,5 @@
 ^Rplots\.pdf$
 ^tests/testthat/_problems$
 ^tools$
-^\.claude$
 ^\.coverage$
 ^CRAN-SUBMISSION$
